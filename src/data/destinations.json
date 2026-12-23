@@ -1,0 +1,165 @@
+[
+  {
+    "slug": "sikkim",
+    "title": "Sikkim",
+    "image": "sikkim",
+    "summary": "Our home state: high lakes, monasteries and the trails that lead to Kanchenjunga.",
+    "text": [
+      "Sikkim is a small Himalayan state in India, bordered by Nepal to the west, the Tibet Autonomous Region of China to the north and north-east, Bhutan to the east and West Bengal to the south. It covers about 7,096 sq km and had 607,688 residents at the 2011 census.",
+      "Mt. Kanchenjunga, 8,586 m and the third-highest mountain in the world, stands over the state. Below it lie glaciers, alpine meadows and Buddhist monasteries such as Pemayangtse, which dates from the early 1700s."
+    ],
+    "places": [
+      {
+        "label": "Tsomgo Lake and Nathula",
+        "href": "/private-day-tour/"
+      },
+      {
+        "label": "Yumthang Valley and Lachung",
+        "href": "/tours/north-sikkim-tour/"
+      },
+      {
+        "label": "Gurudongmar Lake",
+        "href": "/tours/sikkim-tour/"
+      },
+      {
+        "label": "Dzongri and Goecha La",
+        "href": "/tours/goecha-la-trek/"
+      },
+      {
+        "label": "Zuluk and the old Silk Route",
+        "href": "/tours/gangtok-silkroute/"
+      },
+      {
+        "label": "Pelling and Pemayangtse",
+        "href": "/tours/darjeeling-tours/"
+      }
+    ],
+    "activities": [
+      {
+        "label": "River rafting",
+        "href": "/activities/river-rafting/"
+      },
+      {
+        "label": "Paragliding",
+        "href": "/activities/paragliding/"
+      },
+      {
+        "label": "Bird watching",
+        "href": "/activities/bird-watching/"
+      },
+      {
+        "label": "Peak expedition",
+        "href": "/activities/expedition/"
+      }
+    ],
+    "info": "Protected areas need permits. For the Tinjurey day trek, for example, foreign visitors need copies of their passport, Indian visa and Sikkim permit (ILP). Nathula and Baba Mandir are open to Indian nationals only.",
+    "seoTitle": "Sikkim Tours and Treks from Gangtok"
+  },
+  {
+    "slug": "darjeeling",
+    "title": "Darjeeling",
+    "image": "darjeeling",
+    "summary": "Tea gardens, the steam railway and sunrise from Tiger Hill.",
+    "text": [
+      "Darjeeling is a hill town in West Bengal, at about 2,042 m (6,700 ft) in the Lesser Himalaya. The British set up a sanatorium and military depot here in the mid-19th century, and the tea plantations followed.",
+      "Today it is known for its tea and for the Darjeeling Himalayan Railway, a UNESCO World Heritage Site that still runs steam locomotives."
+    ],
+    "places": [
+      {
+        "label": "Tiger Hill and Batasia Loop",
+        "href": "/tours/darjeeling-tours/"
+      },
+      {
+        "label": "Sandakphu and Phalut",
+        "href": "/tours/sandakphu-phalut-trek/"
+      },
+      {
+        "label": "Neora Valley and Lava",
+        "href": "/tours/darjeeling-eco-tour/"
+      },
+      {
+        "label": "Glenburn Tea Garden",
+        "href": "/tours/darjeeling-eco-tour/"
+      }
+    ],
+    "activities": [
+      {
+        "label": "Mountain biking",
+        "href": "/activities/mountain-biking/"
+      },
+      {
+        "label": "Bird watching",
+        "href": "/activities/bird-watching/"
+      }
+    ],
+    "info": "Bagdogra Airport and New Jalpaiguri (NJP) railway station are the usual arrival points. The drive from there to Darjeeling is about 105 km and takes around 3 hours.",
+    "seoTitle": "Darjeeling Tours and the Sandakphu Trek"
+  },
+  {
+    "slug": "nepal",
+    "title": "Nepal",
+    "image": "nepal",
+    "summary": "Everest, Annapurna, Langtang and Upper Mustang, starting from Kathmandu.",
+    "text": [
+      "Nepal is a landlocked country of 147,181 sq km between India and the Tibet Autonomous Region of China. Kathmandu is its capital and largest city.",
+      "Eight of the world’s ten highest mountains, including Everest, stand along its northern border, and more than 250 peaks rise above 6,096 m (20,000 ft). The Terai plains in the south are fertile and humid."
+    ],
+    "places": [
+      {
+        "label": "Everest Base Camp and Kala Patthar",
+        "href": "/tours/mount-everest-trek/"
+      },
+      {
+        "label": "Thorung La and Muktinath",
+        "href": "/tours/annapurna-round-trek/"
+      },
+      {
+        "label": "Annapurna Base Camp",
+        "href": "/tours/annapurna-sanctuary-trek/"
+      },
+      {
+        "label": "Kyanjin Gompa",
+        "href": "/tours/langtang-trek/"
+      },
+      {
+        "label": "Lo Manthang",
+        "href": "/tours/upper-mustang-trek/"
+      }
+    ],
+    "activities": [],
+    "best": "March to May and September to November for Annapurna and Langtang. March to May and October to December for Everest. May to October for Upper Mustang.",
+    "info": "Upper Mustang is a restricted area and needs a special permit from the Department of Immigration. National park and conservation area permits are checked on the Everest, Annapurna and Langtang trails.",
+    "seoTitle": "Nepal Treks: Everest, Annapurna, Langtang, Mustang"
+  },
+  {
+    "slug": "bhutan",
+    "title": "Bhutan",
+    "image": "bhutan",
+    "summary": "Dzongs, cliffside monasteries and the valley of the black-necked cranes.",
+    "text": [
+      "Bhutan is a landlocked kingdom at the eastern end of the Himalaya, bordered by China to the north and by India to the south, east and west. Thimphu is its capital and largest city.",
+      "Until the early 17th century it was a group of small rival fiefdoms. They were unified by Ngawang Namgyal, the first Zhabdrung Rinpoche, and many of the dzongs on our tours date from that period."
+    ],
+    "places": [
+      {
+        "label": "Taktsang (Tiger’s Nest)",
+        "href": "/tours/bhutan-special-cultural-tour/"
+      },
+      {
+        "label": "Punakha Dzong",
+        "href": "/tours/bhutan-special-cultural-tour/"
+      },
+      {
+        "label": "Phobjikha Valley",
+        "href": "/tours/bhutan-special-cultural-tour/"
+      },
+      {
+        "label": "Bumthang",
+        "href": "/tours/journey-to-the-last-shangri-la/"
+      }
+    ],
+    "activities": [],
+    "info": "Both tours start and end at Paro. International travellers need a valid passport and visa.",
+    "seoTitle": "Bhutan Cultural Tours: Paro, Thimphu, Punakha"
+  }
+]

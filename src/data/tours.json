@@ -1,0 +1,2067 @@
+[
+  {
+    "slug": "day-trek-in-gangtok",
+    "title": "Day Trek in Gangtok: Tinjurey",
+    "days": 1,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "adventure",
+      "trekking"
+    ],
+    "image": "tinjurey",
+    "summary": "An easy forest walk to a 2,433 m watchtower, with lunch and transport from your Gangtok hotel.",
+    "overview": [
+      "We collect you from your Gangtok hotel at about 7:30 am and drive 24 km, up to an hour and a half, to Golay Tar. From there you walk to Tinjurey and back inside the Fambong Lho Wildlife Sanctuary. It is an easy trek with a few steep stretches: 5 km and about 2.5 hours each way.",
+      "The trail climbs through magnolia, maple, bamboo, pine and rhododendron. The forest is home to red panda, deer, leopard and many birds and butterflies.",
+      "From the watchtower at the top you can see Gangtok, the hills along the China border to the east and Mt. Kanchenjunga to the north. You have about an hour there for photographs before returning to Gangtok in the afternoon."
+    ],
+    "facts": [
+      {
+        "label": "Distance",
+        "value": "5 km each way"
+      },
+      {
+        "label": "Highest point",
+        "value": "2,433 m (7,980 ft)"
+      },
+      {
+        "label": "Grade",
+        "value": "Easy, some steep parts"
+      },
+      {
+        "label": "Group size",
+        "value": "Up to 10"
+      }
+    ],
+    "highlights": [
+      "Watchtower view of Gangtok and Kanchenjunga",
+      "Fambong Lho Wildlife Sanctuary",
+      "Traditional Nepali lunch at Golay Tar"
+    ],
+    "prices": [
+      {
+        "group": "2 to 4 people",
+        "amount": 3500
+      },
+      {
+        "group": "5 people or more",
+        "amount": 3000
+      }
+    ],
+    "included": [
+      "Pick-up from your Gangtok hotel",
+      "Traditional Nepali lunch at Golay Tar"
+    ],
+    "permits": [
+      {
+        "label": "Foreign visitors",
+        "value": "One copy each of your passport, Indian visa and Sikkim permit (ILP), and 2 passport-size photos"
+      },
+      {
+        "label": "Indian visitors",
+        "value": "One copy of your voter ID or Aadhaar card, and 1 passport-size photo"
+      }
+    ],
+    "photos": [
+      "tinjurey-1",
+      "tinjurey-2",
+      "tinjurey-3",
+      "tinjurey-4",
+      "tinjurey-5",
+      "tinjurey-6",
+      "tinjurey-7",
+      "tinjurey-8",
+      "tinjurey-9",
+      "tinjurey-10",
+      "tinjurey-11",
+      "tinjurey-12",
+      "tinjurey-13",
+      "tinjurey-14",
+      "tinjurey-15",
+      "tinjurey-16",
+      "tinjurey-17",
+      "tinjurey-18",
+      "tinjurey-19",
+      "tinjurey-20",
+      "tinjurey-21"
+    ],
+    "videos": [
+      "tin-vid-3",
+      "tin-vid-2",
+      "vid-1"
+    ],
+    "itinerary": []
+  },
+  {
+    "slug": "mainam-trek",
+    "title": "Mainam Trek",
+    "days": 3,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "mainam-1",
+    "featured": true,
+    "summary": "An easy trek above Ravangla in South Sikkim, with a night in camp and sunrise at Bhaledunga.",
+    "overview": [
+      "A short, easy trek in South Sikkim. You walk up from Ravangla to a forest camp, watch the sunrise from the Bhaledunga cliff and come back down the same day."
+    ],
+    "facts": [
+      {
+        "label": "Grade",
+        "value": "Easy"
+      },
+      {
+        "label": "Starts",
+        "value": "Ravangla, South Sikkim"
+      }
+    ],
+    "photos": [
+      "mainam-1",
+      "mainam-2",
+      "mainam-3",
+      "mainam-4",
+      "mainam-5"
+    ],
+    "itinerary": [
+      {
+        "title": "Drive to Ravangla",
+        "text": "Arrive and settle in for the night.",
+        "stay": "Ravangla"
+      },
+      {
+        "title": "Ravangla to camp",
+        "text": "Start at about 8 am. Stop for refreshments at Nunthaley, the second chowtara, at about 11 am, and for lunch at Dhajey Dara, the first tower, at about 1 pm. Reach camp at about 3:30 pm. If there is time, visit Bhaledunga or the monastery. Soup and dinner are served in camp.",
+        "stay": "Camp"
+      },
+      {
+        "title": "Sunrise at Bhaledunga and descent",
+        "text": "Walk to Bhaledunga for the sunrise and return to camp for breakfast. Then trek down to Ravangla and continue by car to wherever you are going next."
+      }
+    ]
+  },
+  {
+    "slug": "phokte-dara-trek",
+    "title": "Phokte Dara Trek",
+    "days": 6,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "phokte",
+    "summary": "Rhododendron forest and ridge-top sunrises above Uttarey in West Sikkim.",
+    "overview": [
+      "Five nights and six days on the route from Uttarey by Guraseydara and Tirpaidara to the Kalizar Valley. The highest point is 3,535 m."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "3,535 m"
+      },
+      {
+        "label": "Best time",
+        "value": "March to May, September to mid-November"
+      },
+      {
+        "label": "Starts",
+        "value": "Uttarey, West Sikkim"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Drive to Uttarey",
+        "text": "Drive from Bagdogra, Gangtok or Darjeeling.",
+        "by": "5–6 hrs by car",
+        "alt": 2320,
+        "stay": "Uttarey"
+      },
+      {
+        "title": "Uttarey to Hageypani",
+        "text": "Walk through magnolia forest with wild orchids and views of Kanchenjunga and Kumbakarna.",
+        "by": "5–6 hrs on foot",
+        "alt": 2630,
+        "stay": "Camp"
+      },
+      {
+        "title": "Hageypani to Kalizar Sabnam Valley",
+        "text": "Climb through rhododendron forest to the valley.",
+        "by": "5–6 hrs on foot",
+        "stay": "Camp"
+      },
+      {
+        "title": "Rest day and Phokte Dara ridge",
+        "text": "Go up to the ridge for sunrise and sunset over the surrounding peaks.",
+        "stay": "Kalizar Sabnam Valley"
+      },
+      {
+        "title": "Return to Uttarey",
+        "text": "Trek back to Uttarey.",
+        "by": "6–7 hrs on foot",
+        "alt": 2320,
+        "stay": "Uttarey"
+      },
+      {
+        "title": "Departure",
+        "text": "After breakfast, check out and continue your journey."
+      }
+    ]
+  },
+  {
+    "slug": "dzongri-trek",
+    "title": "Dzongri Trek",
+    "days": 8,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "dzongri",
+    "summary": "Yuksom to the 4,020 m meadows of Dzongri, with a day to explore the viewpoint.",
+    "overview": [
+      "The classic short high-altitude trek in West Sikkim. After two nights in Gangtok you drive to Yuksom and walk up through Tsokha to Dzongri."
+    ],
+    "facts": [
+      {
+        "label": "Highest camp",
+        "value": "4,020 m, Dzongri"
+      },
+      {
+        "label": "Starts",
+        "value": "Bagdogra or NJP"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Gangtok",
+        "text": "We pick you up at Bagdogra Airport or NJP railway station and drive to Gangtok.",
+        "by": "About 4 hrs by car",
+        "alt": 1670
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "Start early at Tashi View Point, Ganesh Tok and Hanuman Tok. After breakfast, visit Rumtek Monastery, built in 1740, and the Chorten monastery of 1958 on the way back.",
+        "alt": 1670
+      },
+      {
+        "title": "Gangtok to Yuksom",
+        "text": "Stop at the Bon monastery near Tashiding on the way.",
+        "by": "About 5 hrs by car",
+        "alt": 1760
+      },
+      {
+        "title": "Yuksom to Tsokha",
+        "text": "The first day on the trail.",
+        "by": "About 6 hrs on foot",
+        "alt": 3050
+      },
+      {
+        "title": "Tsokha to Dzongri",
+        "text": "Climb to the open meadows of Dzongri.",
+        "by": "About 5 hrs on foot",
+        "alt": 4020
+      },
+      {
+        "title": "Day at Dzongri",
+        "text": "Stay a second night and take a side trek to the viewpoint.",
+        "alt": 4020
+      },
+      {
+        "title": "Dzongri to Tsokha",
+        "text": "Trek back down.",
+        "alt": 3050
+      },
+      {
+        "title": "Tsokha to Yuksom",
+        "text": "Return to Yuksom, where the trek ends.",
+        "alt": 1760
+      }
+    ]
+  },
+  {
+    "slug": "goecha-la-trek",
+    "title": "Goecha La Trek",
+    "days": 10,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "goecha",
+    "summary": "Ten days from Gangtok by Dzongri and Samiti Lake to the pass facing Kanchenjunga.",
+    "overview": [
+      "The trail beyond Dzongri leads to Thangsing, Samiti Lake and Goecha La, a high pass that looks out at Kanchenjunga."
+    ],
+    "facts": [
+      {
+        "label": "Dzongri viewpoint",
+        "value": "4,500 m"
+      },
+      {
+        "label": "Samiti Lake",
+        "value": "4,453 m"
+      },
+      {
+        "label": "Starts",
+        "value": "Gangtok"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Gangtok to Yuksom",
+        "text": "Drive to the start of the trail.",
+        "by": "138 km, 7 hrs by car"
+      },
+      {
+        "title": "Yuksom to Bakhim",
+        "text": "Walk up through the forest.",
+        "by": "12 km, 6 hrs",
+        "alt": 2743
+      },
+      {
+        "title": "Bakhim to Tshoka",
+        "text": "A short day that helps you acclimatise.",
+        "by": "2 km, 1 hr",
+        "alt": 3048
+      },
+      {
+        "title": "Tshoka to Dzongri",
+        "text": "Climb to the Dzongri meadows.",
+        "by": "9 km, 5 hrs",
+        "alt": 4030
+      },
+      {
+        "title": "Excursion to Dzongri La",
+        "text": "Walk up to the Dzongri viewpoint and return.",
+        "alt": 4030,
+        "top": {
+          "name": "Dzongri viewpoint",
+          "alt": 4500
+        }
+      },
+      {
+        "title": "Dzongri to Thangsing",
+        "text": "Descend to the valley at Thangsing.",
+        "by": "6 km, 4 hrs",
+        "alt": 3639
+      },
+      {
+        "title": "Thangsing to Samiti Lake",
+        "text": "Visit the lake. Tonight’s camp is at Lamune.",
+        "by": "6 km, 3 hrs",
+        "top": {
+          "name": "Samiti Lake",
+          "alt": 4453
+        },
+        "stay": "Camp at Lamune"
+      },
+      {
+        "title": "Lamune to Goecha La and Thangsing",
+        "text": "Climb to the pass, then return past Samiti Lake to Thangsing.",
+        "alt": 3639
+      },
+      {
+        "title": "Thangsing to Tshoka",
+        "text": "Trek back to Tshoka.",
+        "alt": 3048
+      },
+      {
+        "title": "Tshoka to Yuksom",
+        "text": "Descend to Yuksom, where the trek ends."
+      }
+    ]
+  },
+  {
+    "slug": "green-lake-trek",
+    "title": "Green Lake Trek",
+    "days": 14,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "kanchenjunga",
+    "summary": "Along the Zemu Glacier in North Sikkim to a camp at 5,050 m, close to Kanchenjunga.",
+    "overview": [
+      "A two-week journey into North Sikkim. The trail follows the Zemu River and then the Zemu Glacier, opposite Mt. Siniolchu, to the Green Lake plain."
+    ],
+    "facts": [
+      {
+        "label": "Highest camp",
+        "value": "5,050 m, Green Lake"
+      },
+      {
+        "label": "Starts",
+        "value": "Bagdogra"
+      },
+      {
+        "label": "Nights",
+        "value": "Hotels in Gangtok, lodge in Lachen, camps on the trail"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Bagdogra to Gangtok",
+        "text": "Drive along the Teesta River. Special permits are checked at Rangpo, where you enter Sikkim.",
+        "by": "About 124 km, 4 hrs",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "Visit Rumtek Monastery, 24 km away, the Do-Drul Chorten, the Institute of Tibetology, the Government Institute of Handicrafts and the flower show at White Hall.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok to Lachen",
+        "text": "Drive by jeep past Tashi View Point, Kabi Lungtsok, Phodong Monastery, Mangan and Chungthang.",
+        "by": "123 km, 6–7 hrs",
+        "alt": 2728,
+        "stay": "Gurudongmar Lodge, Lachen"
+      },
+      {
+        "title": "Lachen to Talem",
+        "text": "Drive 20 minutes to Zema, then walk along the Zemu River through rhododendron thickets.",
+        "by": "5–6 hrs on foot",
+        "alt": 3468,
+        "stay": "Camp"
+      },
+      {
+        "title": "Talem to Jakthang",
+        "text": "Continue through rhododendron forest.",
+        "by": "4–5 hrs on foot",
+        "alt": 3176,
+        "stay": "Camp"
+      },
+      {
+        "title": "Jakthang to Yabuk",
+        "text": "Reach the snout of the Zemu Glacier after about 3 hours. The afternoon is free.",
+        "by": "4–5 hrs on foot",
+        "alt": 3978,
+        "stay": "Camp"
+      },
+      {
+        "title": "Yabuk to Rest Camp",
+        "text": "Cross boulders beside the Zemu Glacier, opposite Mt. Siniolchu, to Marco Polo’s Rest Camp.",
+        "by": "5 hrs on foot",
+        "alt": 4570,
+        "stay": "Camp"
+      },
+      {
+        "title": "Rest Camp to Green Lake",
+        "text": "Walk up the valley with the main peaks in view.",
+        "by": "4–5 hrs on foot",
+        "alt": 5050,
+        "stay": "Camp"
+      },
+      {
+        "title": "Rest day at Green Lake",
+        "text": "An optional one-hour climb behind the lake gives views of Kanchenjunga and of Chomolhari in Bhutan.",
+        "alt": 5050,
+        "stay": "Camp"
+      },
+      {
+        "title": "Green Lake to Yabuk",
+        "text": "A long walk, mostly downhill.",
+        "alt": 3978,
+        "stay": "Camp"
+      },
+      {
+        "title": "Yabuk to Talem",
+        "text": "Continue down the valley.",
+        "by": "4–5 hrs on foot",
+        "alt": 3468
+      },
+      {
+        "title": "Talem to Lachen",
+        "text": "The last day on foot.",
+        "by": "3–4 hrs on foot",
+        "alt": 2728
+      },
+      {
+        "title": "Lachen towards Gangtok",
+        "text": "Leave Lachen by vehicle."
+      },
+      {
+        "title": "Return to Gangtok",
+        "text": "Stop at Phodong Monastery on the way.",
+        "stay": "Gangtok"
+      }
+    ]
+  },
+  {
+    "slug": "north-sikkim-tour",
+    "title": "North Sikkim Tour",
+    "days": 4,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "yumthang",
+    "summary": "Lachung, Lachen and the Yumthang and Chopta valleys. Choose from four routes.",
+    "overview": [
+      "There are four ways to see North Sikkim with us, all starting and ending in Gangtok. The drive to Lachung or Lachen takes 4 to 5 hours."
+    ],
+    "facts": [
+      {
+        "label": "Starts",
+        "value": "Gangtok"
+      },
+      {
+        "label": "Drive",
+        "value": "4–5 hrs to Lachung or Lachen"
+      }
+    ],
+    "step": "Route",
+    "itinerary": [
+      {
+        "title": "Lachung and Yumthang, one night",
+        "text": "Drive to Lachung and stay the night. Visit Yumthang and its hot spring, then return to Gangtok.",
+        "stay": "Lachung, 1 night"
+      },
+      {
+        "title": "Lachung and Yumthang, two nights",
+        "text": "Drive to Lachung and stay the night. Visit Yumthang and the hot spring, see Lachung Monastery and stay a second night. Stop at Phodong Monastery on the way back.",
+        "stay": "Lachung, 2 nights"
+      },
+      {
+        "title": "Lachen, Chopta Valley and Yumthang, two nights",
+        "text": "Drive to Lachen and stay the night. Visit Chopta Valley and continue to Lachung for the second night. Visit Yumthang and the hot spring, have lunch in Lachung and return to Gangtok.",
+        "stay": "Lachen and Lachung, 1 night each"
+      },
+      {
+        "title": "Lachen, Thangu, Chopta and Yumthang, three nights",
+        "text": "Drive to Lachen and stay the night. Visit Chopta Valley by Thangu and return to Lachen for a second night. Move to Lachung for the third night, visit Yumthang and the hot spring, and return to Gangtok by Phodong Monastery.",
+        "stay": "Lachen 2 nights, Lachung 1 night"
+      }
+    ],
+    "daysLabel": "2 to 4 days",
+    "itineraryTitle": "Choose your route"
+  },
+  {
+    "slug": "sikkim-tour",
+    "title": "Sikkim Tour",
+    "days": 13,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "gallery-10",
+    "featured": true,
+    "summary": "The whole state in 13 days: Gangtok, the north, the old Silk Route and Pelling.",
+    "overview": [
+      "A complete circuit of Sikkim with pick-up and drop at NJP or Bagdogra. It covers Gangtok, Lachen, Lachung, Namchi, Gnathang, Zuluk, Aritar and Pelling."
+    ],
+    "facts": [
+      {
+        "label": "Starts",
+        "value": "NJP or Bagdogra"
+      },
+      {
+        "label": "Highest point",
+        "value": "Gurudongmar Lake, 17,800 ft"
+      },
+      {
+        "label": "Nights",
+        "value": "Hotels, homestay in Zuluk"
+      }
+    ],
+    "notes": [
+      "Yumesamdong (Zero Point) on day 6 is optional and not included in the package."
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Gangtok",
+        "text": "We pick you up at NJP or Bagdogra Airport and take you to your hotel.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "An 11-point tour that includes Rumtek and Ranka monasteries, the Directorate of Handicrafts and Handloom, the Institute of Tibetology, the Chorten Stupa and an orchid show. The evening is free for shopping.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Tsomgo Lake, Baba Mandir and Nathula",
+        "text": "A full-day excursion to the Indo-China border, returning to Gangtok in the evening.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok to Lachen",
+        "text": "Stop at two or three waterfalls and have lunch at Rangrang on the way north.",
+        "stay": "Lachen"
+      },
+      {
+        "title": "Gurudongmar Lake and Lachung",
+        "text": "Leave early for the lake, with breakfast at Thangu. Return to the hotel for lunch, then drive to Lachung.",
+        "by": "Lake at 17,800 ft",
+        "stay": "Lachung"
+      },
+      {
+        "title": "Yumthang Valley and return to Gangtok",
+        "text": "Bathe in the hot spring and spend about an hour in the valley. You can add Yumesamdong at extra cost. After lunch in Lachung, drive back to Gangtok."
+      },
+      {
+        "title": "Namchi and South Sikkim",
+        "text": "Visit Samdruptse, Temi Tea Garden, Sai Mandir and Char Dham, and return to Gangtok in the evening."
+      },
+      {
+        "title": "Gangtok to Gnathang",
+        "text": "Drive by Tsomgo Lake, Nathula and Baba Mandir.",
+        "stay": "Gnathang"
+      },
+      {
+        "title": "Lungthang sunrise and Zuluk",
+        "text": "Leave early for the sunrise at Lungthang viewpoint. After breakfast at the homestay, drive the zigzag road to Zuluk by Thambi viewpoint.",
+        "stay": "Homestay, Zuluk"
+      },
+      {
+        "title": "Zuluk to Aritar",
+        "text": "Drive down to Aritar.",
+        "stay": "Aritar"
+      },
+      {
+        "title": "Aritar to Pelling",
+        "text": "Visit Mankhim viewpoint and Aritar Lake, then drive to Pelling."
+      },
+      {
+        "title": "Pelling sightseeing",
+        "text": "Visit Khecheopalri Lake, Kanchenjunga Falls, Pemayangtse Monastery and the Rabdentse ruins.",
+        "stay": "Pelling"
+      },
+      {
+        "title": "Departure",
+        "text": "After breakfast, drive to NJP or Bagdogra Airport."
+      }
+    ]
+  },
+  {
+    "slug": "gangtok-silkroute",
+    "title": "Gangtok – Silk Route",
+    "days": 6,
+    "dest": [
+      "sikkim"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "kupup",
+    "summary": "Gnathang, the zigzag road to Zuluk, and village homestays. For Indian citizens only.",
+    "overview": [
+      "Follow the old trade route through East Sikkim, from Tsomgo Lake to Gnathang and down the zigzag road by Zuluk, then finish in the quiet villages of Reshi Khola and Sillery Gaon."
+    ],
+    "facts": [
+      {
+        "label": "Open to",
+        "value": "Indian citizens only"
+      },
+      {
+        "label": "Starts",
+        "value": "NJP or Bagdogra"
+      },
+      {
+        "label": "Nights",
+        "value": "Hotels and homestays"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Gangtok",
+        "text": "We pick you up at NJP or Bagdogra Airport.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok to Gnathang",
+        "text": "Drive by Tsomgo Lake, Nathula and Baba Mandir.",
+        "stay": "Homestay, Gnathang"
+      },
+      {
+        "title": "Lungthang sunrise, Zuluk and Aritar",
+        "text": "Watch the sunrise at Lungthang viewpoint and return for breakfast. Then drive to Aritar by Thambi viewpoint and the zigzag road to Zuluk.",
+        "stay": "Aritar"
+      },
+      {
+        "title": "Aritar to Reshi Khola",
+        "text": "Visit Mankhim viewpoint and Aritar Lake, then drive to Reshi Khola.",
+        "stay": "Homestay, Reshi Khola"
+      },
+      {
+        "title": "Reshi Khola to Sillery Gaon",
+        "text": "Bathe and fish in the river, then drive to Sillery Gaon.",
+        "stay": "Sillery Gaon"
+      },
+      {
+        "title": "Departure",
+        "text": "Drop at NJP or Bagdogra Airport."
+      }
+    ]
+  },
+  {
+    "slug": "sikkim-darjeeling-tour",
+    "title": "Sikkim Darjeeling Tour",
+    "days": 8,
+    "dest": [
+      "darjeeling",
+      "sikkim"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "gallery-8",
+    "summary": "Darjeeling, Pelling, Gangtok, Tsomgo Lake and Kalimpong in eight days.",
+    "overview": [
+      "A round trip through the main hill towns of the region, starting and ending in the plains at Bagdogra or New Jalpaiguri."
+    ],
+    "facts": [
+      {
+        "label": "Starts",
+        "value": "Bagdogra or NJP"
+      },
+      {
+        "label": "Ends",
+        "value": "Bagdogra, NJP or Phuentsholing"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Darjeeling",
+        "text": "Drive up from Bagdogra Airport or New Jalpaiguri station.",
+        "by": "105 km, 3 hrs",
+        "alt": 2100,
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling sightseeing",
+        "text": "Leave before dawn for sunrise at Tiger Hill, then visit Yiga Choling Monastery and the war memorial at Batasia Loop. After breakfast, see the Mountaineering Institute, Zoological Garden, Tibetan Self Help Centre and a tea garden.",
+        "alt": 2100,
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling to Pelling",
+        "text": "Check in after the drive, then visit Khecheopalri Lake.",
+        "by": "115 km, 5 hrs",
+        "alt": 2085,
+        "stay": "Pelling"
+      },
+      {
+        "title": "Pelling to Gangtok",
+        "text": "Visit Pemayangtse Monastery and the Rabdentse ruins, and drive on by Ravangla.",
+        "by": "117 km, 4 hrs",
+        "alt": 1600,
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "Visit Rumtek Monastery, the Institute of Tibetology, Do-Drul Chorten, the flower show, the handicraft centre and Enchey Monastery.",
+        "alt": 1600
+      },
+      {
+        "title": "Tsomgo Lake",
+        "text": "A full-day excursion to the lake, near the Indo-Tibet border at about 12,400 ft.",
+        "by": "34 km each way",
+        "alt": 1600,
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok to Kalimpong",
+        "text": "Visit Zangdok Phalri Monastery, the Bhutanese Tongsa Monastery, said to date from about 1692, and the Kalimpong Art and Craft Centre.",
+        "stay": "Kalimpong"
+      },
+      {
+        "title": "Departure",
+        "text": "After breakfast, drive to Bagdogra, New Jalpaiguri or Phuentsholing."
+      }
+    ]
+  },
+  {
+    "slug": "sikkim-darjeeling",
+    "title": "Sikkim & Darjeeling",
+    "days": 9,
+    "dest": [
+      "darjeeling",
+      "sikkim"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "gallery-11",
+    "summary": "Ride the Toy Train to Darjeeling, then visit Pemayangtse, Yuksom, Gangtok and Phodong.",
+    "overview": [
+      "A slower route into the hills that begins with the Toy Train from the plains to Darjeeling and continues through West Sikkim to Gangtok."
+    ],
+    "facts": [
+      {
+        "label": "Starts",
+        "value": "Bagdogra Airport"
+      },
+      {
+        "label": "Includes",
+        "value": "Toy Train to Darjeeling"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Siliguri",
+        "text": "We meet you at Bagdogra Airport and take you to your hotel.",
+        "stay": "Siliguri"
+      },
+      {
+        "title": "Toy Train to Darjeeling",
+        "text": "Board the Toy Train and arrive at about 6 pm.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling sightseeing",
+        "text": "Leave early for Tiger Hill, where the sun rises at about 4:30 am, and visit Ghoom Monastery on the way back. Sightseeing continues after breakfast."
+      },
+      {
+        "title": "Darjeeling to Pemayangtse",
+        "text": "Drive past Tukvar Tea Garden and along the Rangeet River into West Sikkim.",
+        "by": "About 120 km, 5 hrs",
+        "stay": "Pemayangtse"
+      },
+      {
+        "title": "Khecheopalri Lake and Yuksom",
+        "text": "Visit Pemayangtse Monastery and Khecheopalri Lake, and continue to historic Yuksom, the base for treks, for lunch. Return in the evening.",
+        "by": "About 80 km, 6 hrs",
+        "stay": "Pemayangtse"
+      },
+      {
+        "title": "Pemayangtse to Gangtok",
+        "text": "Drive by Ravangla and the Temi Tea Estate.",
+        "by": "About 120 km, 5 hrs",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "Visit Enchey Monastery, the Cottage Industries centre, the Institute of Tibetology and Do-Drul Chorten. After lunch, visit the Dharma Chakra Centre at Rumtek.",
+        "by": "About 35 km, 4–5 hrs"
+      },
+      {
+        "title": "Phodong and Labrang monasteries",
+        "text": "A day trip into North Sikkim, returning to Gangtok in the evening.",
+        "by": "45 km each way, 6 hrs in all"
+      },
+      {
+        "title": "Departure",
+        "text": "Drive to Bagdogra for your flight.",
+        "by": "About 120 km, 5 hrs"
+      }
+    ]
+  },
+  {
+    "slug": "darjeeling-tours",
+    "title": "Darjeeling Tours",
+    "days": 7,
+    "dest": [
+      "darjeeling"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "darjeeling",
+    "featured": true,
+    "summary": "Six nights in Darjeeling, Pelling and Gangtok, with sunrise at Tiger Hill.",
+    "overview": [
+      "A relaxed week in the hills: two nights in Darjeeling, then Pelling and Gangtok, with transfers from and to Bagdogra Airport."
+    ],
+    "facts": [
+      {
+        "label": "Nights",
+        "value": "6 nights, 7 days"
+      },
+      {
+        "label": "Ends",
+        "value": "Bagdogra Airport"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Darjeeling",
+        "text": "We meet you at the airport and drive to Darjeeling. Check in and rest.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling sightseeing",
+        "text": "Leave early for Tiger Hill, Ghoom Monastery and Batasia Loop. After breakfast, visit the Zoological Park, Himalayan Mountaineering Institute, ropeway and Peace Pagoda, and see a tea estate from outside. The evening is free.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling to Pelling",
+        "text": "Drive to Pelling, known for its mountain views. Check in and rest.",
+        "stay": "Pelling"
+      },
+      {
+        "title": "Pelling sightseeing",
+        "text": "Visit Khecheopalri Lake, Kanchenjunga Falls, Pemayangtse Monastery and the ruins of Rabdentse Palace."
+      },
+      {
+        "title": "Pelling to Gangtok",
+        "text": "Drive to Gangtok, the capital of Sikkim. Check in and rest.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "A tour of about 11 points, including Rumtek Monastery, Banjhakri Falls, the Directorate of Handicrafts and Handloom, the Institute of Tibetology, the Chorten Stupa and an orchid show. The evening is free for shopping.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Departure",
+        "text": "After breakfast, drive to Bagdogra Airport."
+      }
+    ]
+  },
+  {
+    "slug": "darjeeling-tours-darjeeling-and-sikkim",
+    "title": "Darjeeling and Sikkim Tour",
+    "days": 7,
+    "dest": [
+      "darjeeling"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "tea",
+    "canonical": "darjeeling-tours",
+    "summary": "Tea country, Pelling’s mountain views and Gangtok’s monasteries in 6 nights and 7 days.",
+    "overview": [
+      "Six nights and seven days in Darjeeling, Pelling and Gangtok, with transfers from and to Bagdogra Airport."
+    ],
+    "facts": [
+      {
+        "label": "Nights",
+        "value": "6 nights, 7 days"
+      },
+      {
+        "label": "Ends",
+        "value": "Bagdogra Airport"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Darjeeling",
+        "text": "We meet you at the airport and drive to Darjeeling. Check in and rest.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling sightseeing",
+        "text": "Leave early for Tiger Hill, Ghoom Monastery and Batasia Loop. After breakfast, visit the Zoological Park, Himalayan Mountaineering Institute, ropeway and Peace Pagoda, and see a tea estate from outside. The evening is free.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Darjeeling to Pelling",
+        "text": "Drive to Pelling, known for its mountain views. Check in and rest.",
+        "stay": "Pelling"
+      },
+      {
+        "title": "Pelling sightseeing",
+        "text": "Visit Khecheopalri Lake, Kanchenjunga Falls, Pemayangtse Monastery and the ruins of Rabdentse Palace."
+      },
+      {
+        "title": "Pelling to Gangtok",
+        "text": "Drive to Gangtok, the capital of Sikkim. Check in and rest.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Gangtok sightseeing",
+        "text": "A tour of about 11 points, including Rumtek Monastery, Banjhakri Falls, the Directorate of Handicrafts and Handloom, the Institute of Tibetology, the Chorten Stupa and an orchid show. The evening is free for shopping.",
+        "stay": "Gangtok"
+      },
+      {
+        "title": "Departure",
+        "text": "After breakfast, drive to Bagdogra Airport."
+      }
+    ]
+  },
+  {
+    "slug": "darjeeling-eco-tour",
+    "title": "Darjeeling Eco Tour",
+    "days": 8,
+    "dest": [
+      "darjeeling"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "toy-train",
+    "summary": "A birding tour of Lava, Neora Valley, Lolegaon and Darjeeling, ending at Glenburn Tea Garden.",
+    "overview": [
+      "This tour is built around bird watching. You spend mornings in the forests of Neora Valley and Tiffin Dara, then visit Darjeeling and stay at Glenburn Tea Garden."
+    ],
+    "facts": [
+      {
+        "label": "Focus",
+        "value": "Bird watching"
+      },
+      {
+        "label": "Starts",
+        "value": "Bagdogra Airport"
+      },
+      {
+        "label": "Birding altitude",
+        "value": "1,600–2,700 m"
+      }
+    ],
+    "notes": [
+      "See our bird watching page for the species recorded in Neora Valley, Darjeeling and Sikkim."
+    ],
+    "itinerary": [
+      {
+        "title": "Bagdogra to Lava",
+        "text": "We pick you up at Bagdogra Airport and drive to Lava.",
+        "by": "111 km, about 3 hrs 35 min",
+        "stay": "Lava"
+      },
+      {
+        "title": "Neora Valley National Park",
+        "text": "Drive to Kolakham and look for birds in semi-evergreen forest between 1,600 and 2,700 m. After lunch, visit Changey Falls and drive to Rishop.",
+        "stay": "Rishop"
+      },
+      {
+        "title": "Tiffin Dara",
+        "text": "Hike up early for the sunrise and birding.",
+        "stay": "Rishop"
+      },
+      {
+        "title": "Lolegaon to Darjeeling",
+        "text": "Walk the Canopy Walk among century-old mossy oaks and cypresses in the Heritage Forest.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "Tiger Hill and Darjeeling",
+        "text": "Sunrise and birding at Tiger Hill, then Ghoom Monastery and Batasia Loop. Later, visit the zoo, Himalayan Mountaineering Institute, Tenzing Rock and Happy Valley Tea Garden, where a guide explains how tea is made. The evening is free for shopping.",
+        "stay": "Darjeeling"
+      },
+      {
+        "title": "3rd Mile and Glenburn Tea Garden",
+        "text": "Morning birding at 3rd Mile, then a visit to the Glenburn tea factory.",
+        "stay": "Bungalow, Glenburn"
+      },
+      {
+        "title": "Glenburn riverside",
+        "text": "Spend the day fishing by the river. In the afternoon, cross the suspension bridge and hike to Manjitar in Sikkim.",
+        "stay": "Bungalow, Glenburn"
+      },
+      {
+        "title": "Departure",
+        "text": "Drop at Bagdogra Airport."
+      }
+    ]
+  },
+  {
+    "slug": "sandakphu-phalut-trek",
+    "title": "Sandakphu – Phalut Trek",
+    "days": 6,
+    "dest": [
+      "darjeeling"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "sandakphu",
+    "summary": "The Singalila ridge at up to 3,636 m, facing Kanchenjunga most of the way.",
+    "overview": [
+      "Walk the Singalila ridge through the national park to Sandakphu, the highest point on the route, and on to Phalut, then come down through forest villages to Rimbik."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "3,636 m, Sandakphu"
+      },
+      {
+        "label": "Starts and ends",
+        "value": "Darjeeling"
+      },
+      {
+        "label": "Nights",
+        "value": "Lodges, trekkers’ hut, homestay"
+      }
+    ],
+    "notes": [
+      "Bring your passport and Indian visa. They are checked at the border on day 1.",
+      "Phalut is remote, so there is no choice of room at the trekkers’ hut."
+    ],
+    "itinerary": [
+      {
+        "title": "Darjeeling to Tumling",
+        "text": "We pick you up at 9 am and drive 34 km to Maneybhanjang (2,134 m) in about 2.5 hours. Then trek past a monastery and a village through rhododendron forest.",
+        "by": "11 km, 6–7 hrs on foot",
+        "alt": 3070,
+        "stay": "Private lodge, Tumling"
+      },
+      {
+        "title": "Tumling to Sandakphu",
+        "text": "Watch the sunrise over the Singalila and Chola ranges, then walk through Singalila National Park by Gairibas to lunch at Kalapokhari, 15 km on. After a level stretch, the trail climbs steeply through rhododendron and pine.",
+        "by": "21 km, 7 hrs",
+        "alt": 3636,
+        "stay": "Private lodge, Sandakphu"
+      },
+      {
+        "title": "Sandakphu to Phalut",
+        "text": "After sunrise, walk the most spectacular part of the ridge, through burnt silver fir forest. Sabarkum is about 4 hours along the way.",
+        "by": "21 km, 7 hrs",
+        "alt": 3600,
+        "stay": "Trekkers’ hut, Phalut"
+      },
+      {
+        "title": "Phalut to Gorkhey",
+        "text": "Descend through rhododendron and magnolia forest full of birds. This is the last day with views of Kanchenjunga.",
+        "by": "14 km, 5 hrs",
+        "alt": 2500
+      },
+      {
+        "title": "Gorkhey to Timburey",
+        "text": "Walk by Samandin and Ramam to the meeting of two streams, then on to Timburey.",
+        "by": "13 km, 6 hrs",
+        "alt": 1800,
+        "stay": "Private homestay, Timburey"
+      },
+      {
+        "title": "Timburey to Rimbik and Darjeeling",
+        "text": "Trek by Srikhola village to Rimbik for lunch, then drive about 4 hours to Darjeeling.",
+        "alt": 2020,
+        "stay": "Hotel, Darjeeling"
+      }
+    ]
+  },
+  {
+    "slug": "mount-everest-trek",
+    "title": "Mount Everest Trek",
+    "days": 16,
+    "dest": [
+      "nepal"
+    ],
+    "types": [
+      "trekking"
+    ],
+    "image": "namche",
+    "summary": "Fly to Lukla and walk to Everest Base Camp and the 5,545 m viewpoint of Kala Patthar.",
+    "overview": [
+      "The Khumbu is the most popular trekking region in Nepal. You fly to Lukla and walk through Namche Bazaar and Tengboche to Everest Base Camp at 5,364 m, then climb Kala Patthar for the classic view of Everest and the Khumbu Icefall."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "5,545 m, Kala Patthar"
+      },
+      {
+        "label": "Grade",
+        "value": "Strenuous"
+      },
+      {
+        "label": "Best time",
+        "value": "March to May, October to December"
+      },
+      {
+        "label": "Group size",
+        "value": "2 or more"
+      }
+    ],
+    "highlights": [
+      "Mountain flight to Lukla",
+      "Everest and the Khumbu Icefall from Kala Patthar",
+      "Close views of Ama Dablam",
+      "Tengboche Monastery and Namche Bazaar"
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Kathmandu",
+        "text": "Our representative meets you at the airport and takes you to your hotel, where the trip leader briefs you on the trek.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Kathmandu Valley sightseeing",
+        "text": "Visit Durbar Square, Swayambhunath, Bouddhanath Stupa and Pashupatinath Temple.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Fly to Lukla, trek to Phakding",
+        "text": "Fly to Lukla (2,800 m) in about 40 minutes, then walk down through Chheplung and Ghat beside the Dudh Koshi, past mani stones and over suspension bridges.",
+        "by": "4 hrs on foot",
+        "alt": 2640,
+        "top": {
+          "name": "Lukla",
+          "alt": 2800
+        },
+        "stay": "Phakding"
+      },
+      {
+        "title": "Phakding to Namche Bazaar",
+        "text": "Follow the valley past Benkar and Monjo, where Sagarmatha National Park permits are checked. A steep climb leads to Namche, the trading centre of the Khumbu, with an early view of Everest.",
+        "by": "5–6 hrs",
+        "alt": 3440,
+        "stay": "Namche Bazaar"
+      },
+      {
+        "title": "Acclimatisation day",
+        "text": "Hike to Syangboche and, if you like, on to the Everest View Hotel, or explore the shops and cafés of Namche.",
+        "alt": 3440,
+        "top": {
+          "name": "Syangboche",
+          "alt": 3720
+        },
+        "stay": "Namche Bazaar"
+      },
+      {
+        "title": "Namche to Tengboche",
+        "text": "Walk through pine forest by Kyangjuma and Sanasa, cross the bridge at Phunki Thanga and climb to Tengboche Monastery.",
+        "by": "6 hrs",
+        "alt": 3860,
+        "stay": "Tengboche"
+      },
+      {
+        "title": "Tengboche to Pheriche",
+        "text": "Pass Deboche and Pangboche, with Ama Dablam above, and enter alpine meadows beyond Shomare and Orsho.",
+        "by": "5–6 hrs",
+        "alt": 4240,
+        "stay": "Pheriche"
+      },
+      {
+        "title": "Pheriche to Lobuche",
+        "text": "Climb by Duglha (4,620 m) and the memorials to climbers, then follow the moraine of the Khumbu Glacier.",
+        "by": "5 hrs",
+        "alt": 4930,
+        "stay": "Lobuche"
+      },
+      {
+        "title": "Everest Base Camp",
+        "text": "Trek over the moraine to Gorak Shep, continue to Base Camp and return in the late afternoon.",
+        "by": "8–9 hrs",
+        "alt": 5160,
+        "top": {
+          "name": "Everest Base Camp",
+          "alt": 5364
+        },
+        "stay": "Gorak Shep"
+      },
+      {
+        "title": "Kala Patthar",
+        "text": "Climb early for the view of Everest, Nuptse and Lhotse. Return to Gorak Shep to eat, then walk down to Lobuche.",
+        "by": "4–5 hrs for the climb",
+        "alt": 4930,
+        "top": {
+          "name": "Kala Patthar",
+          "alt": 5545
+        },
+        "stay": "Lobuche"
+      },
+      {
+        "title": "Lobuche to Dingboche",
+        "text": "Return to Duglha and take the high trail by Dusa into the Imja Khola valley, with views of Island Peak and Makalu.",
+        "by": "3–4 hrs",
+        "alt": 4410,
+        "stay": "Dingboche"
+      },
+      {
+        "title": "Dingboche to Tengboche",
+        "text": "Walk down the Imja Khola valley through Pangboche.",
+        "by": "4–5 hrs",
+        "alt": 3860,
+        "stay": "Tengboche"
+      },
+      {
+        "title": "Tengboche to Namche Bazaar",
+        "text": "Descend to Phunki Thanga, then climb back to Namche.",
+        "by": "5–6 hrs",
+        "alt": 3440,
+        "stay": "Namche Bazaar"
+      },
+      {
+        "title": "Namche to Lukla",
+        "text": "Follow the Dudh Koshi down, with a permit check at Jorsale, and celebrate with the crew at dinner.",
+        "by": "7–8 hrs",
+        "alt": 2800,
+        "stay": "Lukla"
+      },
+      {
+        "title": "Fly to Kathmandu",
+        "text": "Take the early flight back. Spend the afternoon shopping in Thamel, then join us for a farewell dinner with a cultural programme.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Departure",
+        "text": "Transfer from your hotel to the international airport."
+      }
+    ]
+  },
+  {
+    "slug": "annapurna-round-trek",
+    "title": "Annapurna Round Trek",
+    "days": 16,
+    "dest": [
+      "nepal"
+    ],
+    "types": [
+      "trekking",
+      "culture-tours"
+    ],
+    "image": "nepal-trekkers",
+    "featured": true,
+    "summary": "Around the Annapurna massif and over Thorung La, at 5,416 m.",
+    "overview": [
+      "The classic circuit of the Annapurna massif. You walk up from Chamje to Manang, cross Thorung La and come down to Muktinath and the Kali Gandaki."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "5,416 m, Thorung La"
+      },
+      {
+        "label": "Grade",
+        "value": "Medium to hard"
+      },
+      {
+        "label": "Best time",
+        "value": "March to May, September to November"
+      },
+      {
+        "label": "Group size",
+        "value": "2 or more"
+      },
+      {
+        "label": "Nights",
+        "value": "Tea houses and camping"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Kathmandu",
+        "text": "Our representative meets you at the airport and takes you to your hotel, where the trip leader briefs you on the trek.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Kathmandu Valley sightseeing",
+        "text": "Visit Durbar Square, Swayambhunath, Bouddhanath, Pashupatinath and Bhaktapur.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Drive to Chamje",
+        "text": "Travel by private vehicle along the Trishuli River, through Mugling, Dumre and Besisahar.",
+        "by": "8–9 hrs by car",
+        "alt": 1430,
+        "stay": "Chamje"
+      },
+      {
+        "title": "Chamje to Dharapani",
+        "text": "Cross a suspension bridge and walk by Tal Besi (1,580 m) and Tal (1,675 m).",
+        "by": "6 hrs",
+        "alt": 1860,
+        "stay": "Dharapani"
+      },
+      {
+        "title": "Dharapani to Chame",
+        "text": "Walk by Bagarchhap, Dhanakyu and Koto.",
+        "by": "6 hrs",
+        "alt": 2670,
+        "stay": "Chame"
+      },
+      {
+        "title": "Chame to Pisang",
+        "text": "Walk by Bhratang and Dhukure Pokhari.",
+        "by": "5–6 hrs",
+        "alt": 3200,
+        "stay": "Pisang"
+      },
+      {
+        "title": "Pisang to Manang",
+        "text": "Cross a pass at 3,380 m and continue past Humde airstrip and Braga.",
+        "by": "5 hrs",
+        "alt": 3540,
+        "stay": "Manang"
+      },
+      {
+        "title": "Acclimatisation in Manang",
+        "text": "Hike to the monastery above the village or to the lake below the Gangapurna Glacier.",
+        "alt": 3540,
+        "stay": "Manang"
+      },
+      {
+        "title": "Manang to Yak Kharka",
+        "text": "Climb by Tengi and Gunsang (3,930 m). Some groups go on to Churi Ledar at 4,200 m.",
+        "by": "4–5 hrs",
+        "alt": 4018,
+        "stay": "Yak Kharka or Churi Ledar"
+      },
+      {
+        "title": "Yak Kharka to Thorung Phedi",
+        "text": "Cross a steep scree slope to the foot of the pass.",
+        "by": "4 hrs",
+        "alt": 4450,
+        "stay": "Thorung Phedi"
+      },
+      {
+        "title": "Cross Thorung La to Muktinath",
+        "text": "Start early for the pass, then make the long descent to Muktinath.",
+        "by": "8–9 hrs",
+        "alt": 3760,
+        "top": {
+          "name": "Thorung La",
+          "alt": 5416
+        },
+        "stay": "Muktinath"
+      },
+      {
+        "title": "Muktinath to Kagbeni",
+        "text": "Walk down by Jharkot (3,500 m).",
+        "by": "3 hrs",
+        "alt": 2800,
+        "stay": "Kagbeni"
+      },
+      {
+        "title": "Kagbeni to Jomsom",
+        "text": "Follow the Kali Gandaki by Eklebhatti.",
+        "by": "4 hrs",
+        "alt": 2720,
+        "stay": "Jomsom"
+      },
+      {
+        "title": "Fly to Pokhara",
+        "text": "A 30-minute flight, then an afternoon of sightseeing.",
+        "alt": 823,
+        "stay": "Pokhara"
+      },
+      {
+        "title": "Fly to Kathmandu",
+        "text": "Spend the afternoon shopping in Thamel, then join us for a farewell dinner with a cultural programme.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Departure",
+        "text": "Transfer from your hotel to the international airport."
+      }
+    ]
+  },
+  {
+    "slug": "annapurna-sanctuary-trek",
+    "title": "Annapurna Sanctuary Trek",
+    "days": 17,
+    "dest": [
+      "nepal"
+    ],
+    "types": [
+      "trekking",
+      "culture-tours"
+    ],
+    "image": "sanctuary",
+    "summary": "Poon Hill at sunrise, then the ring of peaks around Annapurna Base Camp.",
+    "overview": [
+      "From Pokhara the trail climbs to Ghorepani for sunrise at Poon Hill, crosses to Chhomrong and follows the valley past Machhapuchhre to Annapurna Base Camp. A hot spring at Jhinu waits on the way back."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "4,095 m, Annapurna Base Camp"
+      },
+      {
+        "label": "Grade",
+        "value": "Medium"
+      },
+      {
+        "label": "Best time",
+        "value": "March to May, September to November"
+      },
+      {
+        "label": "Group size",
+        "value": "2 or more"
+      },
+      {
+        "label": "Nights",
+        "value": "Tea houses and camping"
+      }
+    ],
+    "notes": [
+      "ACAP and TIMS permits are checked on the trail.",
+      "Lodges above Chhomrong are basic, and some rooms have no attached bathroom."
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Kathmandu",
+        "text": "Our representative meets you at the airport and takes you to your hotel, where the trip leader briefs you on the trek.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Kathmandu Valley sightseeing",
+        "text": "Visit Durbar Square, Swayambhunath, Bouddhanath Stupa and Pashupatinath Temple.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Fly to Pokhara",
+        "text": "A 30-minute flight, then an afternoon by the lakeside.",
+        "alt": 823,
+        "stay": "Pokhara"
+      },
+      {
+        "title": "Pokhara to Tikhedhunga",
+        "text": "Drive 42 km to Nayapul (1,070 m), about an hour, and start walking.",
+        "by": "9.4 km, 3 hrs on foot",
+        "alt": 1540,
+        "stay": "Tikhedhunga"
+      },
+      {
+        "title": "Tikhedhunga to Ghorepani",
+        "text": "Climb by Ulleri (2,065 m), Banthanti and Nangethanti.",
+        "by": "11.2 km, 6–7 hrs",
+        "alt": 2860,
+        "stay": "Ghorepani"
+      },
+      {
+        "title": "Poon Hill and Tadapani",
+        "text": "Climb Poon Hill, about an hour, for sunrise. Then walk by Deurali and Banthanti to Tadapani.",
+        "by": "9.4 km, 5–6 hrs",
+        "alt": 2722,
+        "top": {
+          "name": "Poon Hill",
+          "alt": 3190
+        },
+        "stay": "Tadapani"
+      },
+      {
+        "title": "Tadapani to Chhomrong",
+        "text": "Walk by Gurjung.",
+        "by": "10.2 km, 4–5 hrs",
+        "alt": 2235,
+        "stay": "Chhomrong"
+      },
+      {
+        "title": "Chhomrong to Himalaya Hotel",
+        "text": "Walk by Sinuwa, Khuldi, Bamboo and Dovan. The lodge is basic.",
+        "by": "14.3 km, 6–7 hrs",
+        "alt": 2843,
+        "stay": "Himalaya Hotel"
+      },
+      {
+        "title": "To Machhapuchhre Base Camp",
+        "text": "Pass Hinko Cave, Deurali (3,078 m) and Bagar.",
+        "by": "14.1 km, 5 hrs",
+        "alt": 3615,
+        "stay": "Machhapuchhre Base Camp"
+      },
+      {
+        "title": "To Annapurna Base Camp",
+        "text": "A short day, with a side trip in the afternoon.",
+        "by": "4 km, 2 hrs",
+        "alt": 4095,
+        "stay": "Annapurna Base Camp"
+      },
+      {
+        "title": "Annapurna Base Camp to Bamboo",
+        "text": "Explore the hidden valley, then retrace your steps.",
+        "by": "24.4 km, 6–7 hrs",
+        "alt": 2321,
+        "stay": "Bamboo"
+      },
+      {
+        "title": "Bamboo to Jhinu Danda",
+        "text": "Return to Taglung Danda (2,174 m) and descend to Jhinu. The hot spring is 20 to 25 minutes downhill.",
+        "by": "10.4 km, 5–6 hrs",
+        "alt": 1730,
+        "stay": "Jhinu Danda"
+      },
+      {
+        "title": "Jhinu Danda to Pothana",
+        "text": "Walk by Kyumrong Khola, Landruk, Tolka, Bheri Kharka and Pitam Deurali (2,108 m).",
+        "by": "21 km, 6–7 hrs",
+        "alt": 2006,
+        "stay": "Pothana"
+      },
+      {
+        "title": "Pothana to Pokhara",
+        "text": "Descend by Dhampus to Phedi (1,196 m), then drive about 30 minutes to Pokhara.",
+        "by": "6.6 km, 3 hrs",
+        "alt": 823,
+        "stay": "Pokhara"
+      },
+      {
+        "title": "Pokhara sightseeing",
+        "text": "Sunrise at Sarangkot, then the World Peace Stupa, Ranivan forest walk, Davi’s Fall, Tibetan refugee camp, Siddha Cave and International Mountain Museum.",
+        "alt": 823,
+        "stay": "Pokhara"
+      },
+      {
+        "title": "Fly to Kathmandu",
+        "text": "Spend the afternoon shopping in Thamel, then join us for a farewell dinner with a cultural programme.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Departure",
+        "text": "Transfer from your hotel to the international airport."
+      }
+    ]
+  },
+  {
+    "slug": "langtang-trek",
+    "title": "Langtang Trek",
+    "days": 13,
+    "dest": [
+      "nepal"
+    ],
+    "types": [
+      "trekking",
+      "culture-tours"
+    ],
+    "image": "langtang",
+    "summary": "Tamang villages and glacier views north of Kathmandu, up to 4,773 m on Kyanjin Ri.",
+    "overview": [
+      "Langtang lies north of Kathmandu, just south of the Tibetan border. It became Nepal’s first Himalayan national park in 1971, and most people here are Tamang. The trail leads through forest and yak pasture to Kyanjin Gompa."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "4,773 m, Kyanjin Ri"
+      },
+      {
+        "label": "Grade",
+        "value": "Moderate"
+      },
+      {
+        "label": "Best time",
+        "value": "March to May, September to November"
+      },
+      {
+        "label": "Nights",
+        "value": "Tea houses and camping"
+      }
+    ],
+    "highlights": [
+      "All-round view from Kyanjin Ri",
+      "Old monasteries and Tibetan-style villages",
+      "Kyanjin’s cheese factory, started in 1955",
+      "Forest wildlife, including red panda and langur"
+    ],
+    "notes": [
+      "The Langtang National Park permit is checked on day 3.",
+      "Lodges at Lama Hotel and above rarely have attached bathrooms. Most at Kyanjin Gompa offer hot showers."
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Kathmandu",
+        "text": "Our representative meets you at the airport and takes you to your hotel, where the trip leader briefs you on the trek.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Kathmandu Valley sightseeing",
+        "text": "Visit Durbar Square, Swayambhunath, Bouddhanath Stupa and Pashupatinath Temple.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Drive to Syabrubesi",
+        "text": "Drive by Kakani and Trishuli Bazaar to Kalikhastan, the national park entrance, and on past Dhunche.",
+        "by": "132 km, 5–6 hrs",
+        "alt": 1460,
+        "stay": "Syabrubesi"
+      },
+      {
+        "title": "Syabrubesi to Lama Hotel",
+        "text": "Cross the Bhote Koshi and Langtang Khola on suspension bridges and climb through forest by Domen, Pairo, Bamboo and Rimche.",
+        "by": "6–7 hrs",
+        "alt": 2380,
+        "stay": "Lama Hotel"
+      },
+      {
+        "title": "Lama Hotel to Langtang village",
+        "text": "Langtang Lirung comes into view at Gumanchok. Continue by Ghora Tabela (3,000 m) and Thangshyap, past yak pastures and mani stones.",
+        "by": "5–6 hrs",
+        "alt": 3500,
+        "stay": "Langtang"
+      },
+      {
+        "title": "Langtang to Kyanjin Gompa",
+        "text": "Walk by Mundu and Yamphu, then climb the moraine to Kyanjin.",
+        "by": "3 hrs",
+        "alt": 3800,
+        "stay": "Kyanjin Gompa"
+      },
+      {
+        "title": "Hike to Kyanjin Ri",
+        "text": "Climb the ridge, nearly 3 hours, for views of Langtang Lirung and its glaciers, and return by a side valley.",
+        "by": "5 hrs return",
+        "alt": 3800,
+        "top": {
+          "name": "Kyanjin Ri",
+          "alt": 4773
+        },
+        "stay": "Kyanjin Gompa"
+      },
+      {
+        "title": "Day hike to Langshisha Kharka",
+        "text": "Walk up the valley towards Langshisha Ri, Gang Chhenpo and Dorje Lakpa. There are no lodges or shops on the way.",
+        "by": "7–8 hrs return",
+        "alt": 3800,
+        "top": {
+          "name": "Langshisha Kharka",
+          "alt": 4080
+        },
+        "stay": "Kyanjin Gompa"
+      },
+      {
+        "title": "Kyanjin Gompa to Langtang",
+        "text": "Retrace the trail.",
+        "alt": 3500
+      },
+      {
+        "title": "Langtang to Lama Hotel",
+        "text": "Continue down the valley.",
+        "alt": 2380
+      },
+      {
+        "title": "Lama Hotel to Syabrubesi",
+        "text": "The last day of walking.",
+        "alt": 1460
+      },
+      {
+        "title": "Drive to Kathmandu",
+        "text": "Take the road along the Trishuli River, with lunch on the way. Spend the afternoon shopping in Thamel, then join us for a farewell dinner with a cultural programme.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Departure",
+        "text": "Transfer from your hotel to the international airport."
+      }
+    ]
+  },
+  {
+    "slug": "upper-mustang-trek",
+    "title": "Upper Mustang Trek",
+    "days": 17,
+    "dest": [
+      "nepal"
+    ],
+    "types": [
+      "trekking",
+      "camping",
+      "culture-tours"
+    ],
+    "image": "mustang",
+    "summary": "Through the desert canyons of the old kingdom of Lo to the walled town of Lo Manthang.",
+    "overview": [
+      "Mustang is the ancient Himalayan kingdom of Lo, in north-central Nepal. From Jomsom you walk up the Kali Gandaki to Kagbeni, enter the restricted area and cross a series of high passes to Lo Manthang."
+    ],
+    "facts": [
+      {
+        "label": "Highest point",
+        "value": "4,310 m, Chogo La"
+      },
+      {
+        "label": "Grade",
+        "value": "Moderate to hard"
+      },
+      {
+        "label": "Best time",
+        "value": "May to October"
+      },
+      {
+        "label": "Nights",
+        "value": "Tea houses and camping"
+      }
+    ],
+    "notes": [
+      "Upper Mustang needs a special permit from the Department of Immigration. It is checked at the ACAP post in Kagbeni."
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Kathmandu",
+        "text": "Our representative meets you at the airport and takes you to your hotel, where the trip leader briefs you on the trek.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Kathmandu Valley sightseeing",
+        "text": "Visit Durbar Square, Swayambhunath, Bouddhanath Stupa and Pashupatinath Temple.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Fly to Pokhara",
+        "text": "A 30-minute flight past Ganesh Himal, Annapurna and Dhaulagiri, then an afternoon at Lakeside.",
+        "alt": 823,
+        "stay": "Pokhara"
+      },
+      {
+        "title": "Fly to Jomsom, trek to Kagbeni",
+        "text": "Fly up the Kali Gandaki gorge to Jomsom (2,755 m) in 20 minutes and walk along the river by Eklebhatti.",
+        "by": "3–4 hrs on foot",
+        "alt": 2840,
+        "stay": "Kagbeni"
+      },
+      {
+        "title": "Kagbeni to Chele",
+        "text": "Pass the ACAP check post and enter the restricted area. Walk by Tangbe and Chhuksang, cross the steel bridge and climb to Chele.",
+        "by": "6 hrs",
+        "alt": 3090,
+        "stay": "Chele"
+      },
+      {
+        "title": "Chele to Geling",
+        "text": "A long, hard day over several passes, by Samar and Shyangmochen.",
+        "by": "8–9 hrs",
+        "alt": 3550,
+        "stay": "Geling"
+      },
+      {
+        "title": "Geling to Charang",
+        "text": "Climb to Nyi La, descend to Ghemi (3,500 m) and cross another pass at 3,850 m.",
+        "by": "7–8 hrs",
+        "alt": 3540,
+        "top": {
+          "name": "Nyi La",
+          "alt": 4000
+        },
+        "stay": "Charang"
+      },
+      {
+        "title": "Charang to Lo Manthang",
+        "text": "Cross a desert landscape and see the walled town for the first time from the ridge.",
+        "by": "5 hrs",
+        "alt": 3820,
+        "top": {
+          "name": "Ridge above Lo Manthang",
+          "alt": 3930
+        },
+        "stay": "Lo Manthang"
+      },
+      {
+        "title": "Explore Lo Manthang",
+        "text": "Visit Thugchen Gompa, Champa Lhakhang, the Choedhe monastic school and the former Raja’s palace.",
+        "alt": 3820,
+        "stay": "Lo Manthang"
+      },
+      {
+        "title": "Lo Manthang to Dhrakmar",
+        "text": "Cross Chogo La, the highest point of the trek, and have lunch at Ghar Gompa, said to be the oldest active monastery in Nepal.",
+        "by": "6–7 hrs",
+        "alt": 3800,
+        "top": {
+          "name": "Chogo La",
+          "alt": 4310
+        },
+        "stay": "Dhrakmar"
+      },
+      {
+        "title": "Dhrakmar to Shyangmochen",
+        "text": "Walk by Ghemi and over Nyi La on the direct route, bypassing Geling.",
+        "by": "6–7 hrs",
+        "alt": 3775,
+        "top": {
+          "name": "Nyi La",
+          "alt": 4000
+        },
+        "stay": "Shyangmochen"
+      },
+      {
+        "title": "Shyangmochen to Chhuksang",
+        "text": "Visit the cave monastery of Chungsi, about an hour away, then continue by Samar.",
+        "by": "7–8 hrs",
+        "alt": 2980,
+        "stay": "Chhuksang"
+      },
+      {
+        "title": "Chhuksang to Kagbeni",
+        "text": "An easy walk to join the Annapurna Circuit.",
+        "by": "4 hrs",
+        "alt": 2840,
+        "stay": "Kagbeni"
+      },
+      {
+        "title": "Kagbeni to Jomsom",
+        "text": "The last day on foot.",
+        "by": "3–4 hrs",
+        "alt": 2755
+      },
+      {
+        "title": "Fly to Pokhara",
+        "text": "A 20 to 30-minute flight, then an afternoon of sightseeing.",
+        "alt": 823,
+        "stay": "Pokhara"
+      },
+      {
+        "title": "Fly to Kathmandu",
+        "text": "Spend the afternoon shopping in Thamel, then join us for a farewell dinner with a cultural programme.",
+        "alt": 1350,
+        "stay": "Kathmandu"
+      },
+      {
+        "title": "Departure",
+        "text": "Transfer from your hotel to the international airport."
+      }
+    ]
+  },
+  {
+    "slug": "journey-to-the-last-shangri-la",
+    "title": "Journey to the Last Shangri-la",
+    "days": 9,
+    "dest": [
+      "bhutan"
+    ],
+    "types": [
+      "tours"
+    ],
+    "image": "bhutan",
+    "featured": true,
+    "summary": "Paro to Bumthang in nine days, across the central valleys of Bhutan.",
+    "overview": [
+      "A journey from Paro through Thimphu, Punakha and Gangtey to the sacred valley of Bumthang in central Bhutan."
+    ],
+    "facts": [
+      {
+        "label": "Starts and ends",
+        "value": "Paro"
+      },
+      {
+        "label": "Nights",
+        "value": "Hotels"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Paro",
+        "text": "We meet you at the airport and drive to the hotel. After lunch, visit Ta Dzong, built in 1656 and now the National Museum, and Paro Rinpung Dzong of 1646.",
+        "alt": 2280,
+        "stay": "Paro"
+      },
+      {
+        "title": "Hike to Taktsang, the Tiger’s Nest",
+        "text": "Drive to Satsam Chorten and walk about 2 hours to the viewpoint, with a stop at the Taktsang Jakhang cafeteria. The monastery, built in 1684, sits on a cliff about 900 m above the valley. In the afternoon see the ruins of Drukgyal Dzong and the 7th-century Kyichu Lhakhang.",
+        "alt": 2280,
+        "stay": "Paro"
+      },
+      {
+        "title": "Paro to Thimphu",
+        "text": "See the National Memorial Chorten, National Library, Painting School and Folk Heritage Museum. After lunch, go up to the Sangay Gang viewpoint and the Takin Preserve, then visit Tashichho Dzong and the Handicrafts Emporium in the evening.",
+        "by": "64 km, about 1 hr 20 min",
+        "alt": 2320,
+        "stay": "Thimphu"
+      },
+      {
+        "title": "Thimphu to Punakha",
+        "text": "Cross Dochula Pass, which has wide Himalayan views in clear weather, and visit Punakha Dzong, built in 1637.",
+        "by": "77 km, about 3 hrs",
+        "alt": 1250,
+        "stay": "Punakha"
+      },
+      {
+        "title": "Punakha to Gangtey",
+        "text": "Pass Wangduephodrang Dzong of 1638 (seen from outside) and stop for a picnic lunch. In Gangtey, see Gangtey Gompa from outside and explore Phobjikha Valley, where black-necked cranes spend the winter.",
+        "by": "78 km, about 3 hrs",
+        "alt": 3020,
+        "stay": "Gangtey"
+      },
+      {
+        "title": "Gangtey to Bumthang",
+        "text": "Drive by Trongsa Dzong to Bumthang and visit Jakar Dzong, Lamey Goemba and Jambay Lhakhang.",
+        "by": "188 km, about 5.5 hrs",
+        "alt": 2700,
+        "stay": "Bumthang"
+      },
+      {
+        "title": "Bumthang sightseeing",
+        "text": "Visit Kurjey Lhakhang of 1652, Tamshing Lhakhang of 1501 and Membartsho, the Burning Lake.",
+        "alt": 2700,
+        "stay": "Bumthang"
+      },
+      {
+        "title": "Bumthang to Thimphu",
+        "text": "A long day’s drive back across central Bhutan.",
+        "by": "280 km, about 10 hrs",
+        "alt": 2320,
+        "stay": "Thimphu"
+      },
+      {
+        "title": "Departure",
+        "text": "Drive to the airport early in the morning."
+      }
+    ]
+  },
+  {
+    "slug": "bhutan-special-cultural-tour",
+    "title": "Bhutan Special Cultural Tour",
+    "days": 7,
+    "dest": [
+      "bhutan"
+    ],
+    "types": [
+      "culture-tours"
+    ],
+    "image": "taktsang",
+    "summary": "Tiger’s Nest, Punakha Dzong and the crane valley of Phobjikha in a week.",
+    "overview": [
+      "A week in western Bhutan: Paro and the Tiger’s Nest, Thimphu, Punakha and the wide valley of Phobjikha."
+    ],
+    "facts": [
+      {
+        "label": "Starts and ends",
+        "value": "Paro"
+      },
+      {
+        "label": "Nights",
+        "value": "Hotels"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Paro",
+        "text": "We meet you at the airport and drive to the hotel. After lunch, visit Ta Dzong, built in 1656 and now the National Museum, and Paro Rinpung Dzong of 1646.",
+        "alt": 2280,
+        "stay": "Paro"
+      },
+      {
+        "title": "Hike to Taktsang, the Tiger’s Nest",
+        "text": "Drive to Satsam Chorten and walk about 2 hours to the viewpoint, with a stop at the Taktsang Jakhang cafeteria. The monastery, built in 1684, sits on a cliff about 900 m above the valley. In the afternoon see the ruins of Drukgyal Dzong and the 7th-century Kyichu Lhakhang.",
+        "alt": 2280,
+        "stay": "Paro"
+      },
+      {
+        "title": "Paro to Thimphu",
+        "text": "See the National Memorial Chorten, National Library, Painting School and Folk Heritage Museum. After lunch, go up to the Sangay Gang viewpoint and the Takin Preserve, then visit Tashichho Dzong and the Handicrafts Emporium in the evening.",
+        "by": "64 km, about 1 hr 20 min",
+        "alt": 2320,
+        "stay": "Thimphu"
+      },
+      {
+        "title": "Thimphu to Punakha",
+        "text": "Cross Dochula Pass, which has wide Himalayan views in clear weather, and visit Punakha Dzong, built in 1637.",
+        "by": "77 km, about 3 hrs",
+        "alt": 1250,
+        "stay": "Punakha"
+      },
+      {
+        "title": "Punakha to Gangtey",
+        "text": "Pass Wangduephodrang Dzong of 1638 (seen from outside) and stop for a picnic lunch. In Gangtey, see Gangtey Gompa from outside and explore Phobjikha Valley, where black-necked cranes spend the winter.",
+        "by": "78 km, about 3 hrs",
+        "alt": 3020,
+        "stay": "Gangtey"
+      },
+      {
+        "title": "Gangtey to Thimphu",
+        "text": "Drive back to the capital. The evening is free to walk around town and shop.",
+        "alt": 2320,
+        "stay": "Thimphu"
+      },
+      {
+        "title": "Departure",
+        "text": "Drive to the airport early in the morning."
+      }
+    ]
+  }
+]

@@ -1,0 +1,436 @@
+[
+  {
+    "slug": "river-rafting",
+    "title": "River Rafting",
+    "image": "rafting",
+    "summary": "White water on the Teesta and Rangit, from gentle runs for first-timers to grade V.",
+    "text": [
+      "Two snow-fed rivers, the Teesta and the Rangit, drop through deep gorges and boulder-strewn beds on their way out of Sikkim, with cliffs and forest on both sides.",
+      "If you are new to rafting, choose a half-day scenic run on quieter water. Experienced rafters can take on rapids of grade III, IV and V. The Teesta suits both paddle and oar rafting, and you can add a night at a riverside camp."
+    ],
+    "table": {
+      "caption": "Rafting routes and prices",
+      "head": [
+        "Route",
+        "Group size",
+        "Total cost"
+      ],
+      "rows": [
+        [
+          "7th Mile to Labarbotay",
+          "5–6 people",
+          "₹4,500"
+        ],
+        [
+          "Bhalu Khola to Labarbotay",
+          "5–6 people",
+          "₹3,500"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "paragliding",
+    "title": "Paragliding",
+    "image": "paragliding",
+    "summary": "Fly over East Sikkim, or take a 30-minute flight facing Kanchenjunga at Chakung.",
+    "text": [
+      "Paragliders take off on foot from gentle hillsides, so there is no jump from a plane or helicopter. The wing is lighter than a hang-glider and quick to open. If you have no training or equipment, you can fly tandem with an experienced pilot.",
+      "Sikkim’s Department of Tourism has introduced commercial flights in East Sikkim between Thamidara village and the Reshithang sports village. In West Sikkim, flights at Chakung last about 30 minutes, with the whole Kanchenjunga range in view."
+    ],
+    "sections": [
+      {
+        "title": "Equipment",
+        "text": [
+          "You need a glider suited to thermal currents that can be released quickly on landing, a harness, a helmet, a reserve parachute and a barometer to show whether you are climbing or sinking."
+        ]
+      },
+      {
+        "title": "Before you fly",
+        "text": [
+          "You need to be physically fit. To fly solo you must already know how to launch, turn and land. Avoid stunts, stay alert and be ready for conditions to change."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "bird-watching",
+    "title": "Bird Watching",
+    "image": "birdwatching",
+    "summary": "About 590 species recorded in Sikkim, plus the forests of Neora Valley and Singalila.",
+    "text": [
+      "Some 590 species have been recorded in Sikkim, most of them from the Eastern Himalaya and the Palearctic region. Much of the state is hard to reach, so most birding happens in the south and west and around Gangtok: Fambong Lho, Tsomgo Lake, Ravangla, Pelling, Khecheopalri Lake, Yuksom and Dzongri."
+    ],
+    "related": "darjeeling-eco-tour",
+    "species": [
+      {
+        "place": "Darjeeling and Tiger Hill",
+        "note": "A good place to start birding in north-east India. Tiger Hill, at 2,590 m, also looks out at Kanchenjunga.",
+        "birds": [
+          "Eurasian Cuckoo",
+          "Oriental Cuckoo",
+          "Himalayan Griffon",
+          "Common Kestrel",
+          "Yellow-billed Blue Magpie",
+          "Grey-chinned Minivet",
+          "Yellow-bellied Fantail",
+          "Plain-backed Thrush",
+          "White-collared Blackbird",
+          "Eurasian Blackbird",
+          "Asian Brown Flycatcher",
+          "Rufous-gorgeted Flycatcher",
+          "Little Pied Flycatcher",
+          "Orange-flanked Bush Robin",
+          "Golden Bush Robin",
+          "Aberrant Bush Warbler",
+          "Yellowish-bellied Bush Warbler",
+          "Buff-barred Warbler",
+          "Grey-hooded Warbler",
+          "White-throated Laughingthrush",
+          "Scaly Laughingthrush",
+          "Scaly-breasted Wren Babbler",
+          "Rufous-capped Babbler",
+          "Red-billed Leiothrix",
+          "Blue-winged Minla",
+          "Gould’s Shortwing",
+          "Golden-breasted Fulvetta",
+          "Rufous-winged Fulvetta",
+          "Stripe-throated Yuhina",
+          "Black-throated Parrotbill",
+          "Green-tailed Sunbird",
+          "Fire-tailed Sunbird",
+          "Rufous-breasted Accentor",
+          "Maroon-backed Accentor",
+          "Dark-rumped Rosefinch",
+          "Gold-naped Finch"
+        ]
+      },
+      {
+        "place": "Lava and Neora Valley National Park",
+        "note": "Semi-evergreen forest between 1,600 and 2,700 m, home to some of India’s most sought-after birds.",
+        "birds": [
+          "Rufous-throated Partridge",
+          "Satyr Tragopan",
+          "Crimson-breasted Woodpecker",
+          "Darjeeling Woodpecker",
+          "Bay Woodpecker",
+          "Golden-throated Barbet",
+          "Hodgson’s Hawk Cuckoo",
+          "Lesser Cuckoo",
+          "Brown Wood Owl",
+          "Ashy Wood Pigeon",
+          "Mountain Imperial Pigeon",
+          "Jerdon’s Baza",
+          "Black Eagle",
+          "Mountain Hawk Eagle",
+          "Dark-throated Thrush",
+          "Rufous-gorgeted Flycatcher",
+          "White-gorgeted Flycatcher",
+          "White-browed Bush Robin",
+          "White-tailed Robin",
+          "Yellow-browed Tit",
+          "Striated Bulbul",
+          "Chestnut-headed Tesia",
+          "Chestnut-crowned Warbler",
+          "Black-faced Warbler",
+          "Black-faced Laughingthrush",
+          "Chestnut-crowned Laughingthrush",
+          "Streak-breasted Scimitar Babbler",
+          "Scaly-breasted Wren Babbler",
+          "Pygmy Wren Babbler",
+          "Rufous-fronted Babbler",
+          "Black-headed Shrike Babbler",
+          "White-browed Shrike Babbler",
+          "Rusty-fronted Barwing",
+          "Rufous-winged Fulvetta",
+          "Brown Parrotbill",
+          "Fire-breasted Flowerpecker",
+          "Fire-tailed Sunbird",
+          "Maroon-backed Accentor",
+          "Dark-breasted Rosefinch",
+          "Red-headed Bullfinch",
+          "Gold-naped Finch"
+        ]
+      },
+      {
+        "place": "Singalila National Park and Sandakphu",
+        "note": "",
+        "birds": [
+          "Blood Pheasant",
+          "Rufous-bellied Woodpecker",
+          "Himalayan Griffon",
+          "Steppe Eagle",
+          "Golden Eagle",
+          "Spotted Nutcracker",
+          "Plain-backed Thrush",
+          "Rufous-breasted Bush Robin",
+          "Blue-capped Redstart",
+          "White-throated Redstart",
+          "Eurasian Treecreeper",
+          "Buff-barred Warbler",
+          "Blyth’s Leaf Warbler",
+          "Black-eared Shrike Babbler",
+          "Fire-tailed Myzornis",
+          "Fulvous Parrotbill",
+          "Black-throated Parrotbill",
+          "Alpine Accentor",
+          "Robin Accentor",
+          "Brown Accentor",
+          "Pink-browed Rosefinch",
+          "Dark-rumped Rosefinch",
+          "White-browed Rosefinch",
+          "White-winged Grosbeak",
+          "Little Bunting"
+        ]
+      },
+      {
+        "place": "Pemayangtse",
+        "note": "1 km from Pelling. The dark, wet trail around the monastery is good for laughingthrushes and other shy forest birds.",
+        "birds": [
+          "Mountain Hawk Eagle",
+          "Ultramarine Flycatcher",
+          "Golden Bush Robin",
+          "Rusty-fronted Barwing",
+          "Hoary-throated Barwing",
+          "Pygmy Wren Babbler",
+          "Fire-tailed Myzornis",
+          "Rufous-breasted Accentor",
+          "Maroon-backed Accentor"
+        ]
+      },
+      {
+        "place": "Sangachoeling",
+        "note": "About 2 km on foot from the Pelling helipad. The trail is open at first, then passes through dark, moist forest and continues well beyond the monastery.",
+        "birds": [
+          "Mountain Hawk Eagle",
+          "Steppe Eagle",
+          "Ultramarine Flycatcher",
+          "Large Niltava",
+          "Chestnut-crowned Warbler",
+          "Grey-sided Laughingthrush",
+          "Black-faced Laughingthrush",
+          "Slender-billed Scimitar Babbler",
+          "White-browed Shrike Babbler",
+          "Fire-tailed Myzornis",
+          "Rufous-breasted Accentor",
+          "Dark-breasted Rosefinch"
+        ]
+      },
+      {
+        "place": "Rabdentse",
+        "note": "The ruins of Sikkim’s second capital, reached by a path through good forest and scrub. The high viewpoint is a good place to watch migrating Steppe Eagles.",
+        "birds": [
+          "Steppe Eagle",
+          "Striated Bulbul",
+          "Chestnut-crowned Warbler",
+          "Scaly-breasted Wren Babbler",
+          "Rufous-capped Babbler",
+          "Black-eared Shrike Babbler",
+          "Dark-breasted Rosefinch"
+        ]
+      },
+      {
+        "place": "Khecheopalri Lake",
+        "note": "A sacred lake at 1,800 m, 29 km from Pelling, surrounded by undisturbed forest and reeds.",
+        "birds": [
+          "Mallard",
+          "Goosander",
+          "Bay Woodpecker",
+          "Golden-fronted Leafbird",
+          "Slaty-backed Flycatcher",
+          "Hodgson’s Redstart",
+          "Chestnut-headed Tesia",
+          "Little Bunting"
+        ]
+      },
+      {
+        "place": "Maenam Wildlife Sanctuary",
+        "note": "About 65 km from Gangtok, from 2,575 m up to 3,120 m. The oak and rhododendron forest is also home to Himalayan black bear and red panda.",
+        "birds": [
+          "Satyr Tragopan",
+          "Kalij Pheasant",
+          "Ashy Wood Pigeon",
+          "Broad-billed Warbler",
+          "Pygmy Wren Babbler",
+          "Hoary-throated Barwing",
+          "Fire-tailed Myzornis",
+          "Rufous-breasted Accentor",
+          "Maroon-backed Accentor",
+          "Dark-breasted Rosefinch",
+          "Pink-browed Rosefinch"
+        ]
+      },
+      {
+        "place": "Fambong Lho Wildlife Sanctuary",
+        "note": "25 km from Gangtok, covering 51.76 sq km of oak, rhododendron, bamboo and fern.",
+        "birds": [
+          "Golden Bush Robin",
+          "Striated Bulbul",
+          "Mountain Bulbul",
+          "Brownish-flanked Bush Warbler",
+          "Grey-sided Bush Warbler",
+          "Yellow-browed Warbler",
+          "Blue-winged Laughingthrush",
+          "Black-faced Laughingthrush",
+          "Red-faced Liocichla"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "expedition",
+    "title": "Mt. Thinchenkhang Expedition",
+    "image": "expedition",
+    "summary": "A 19-day climb to 6,010 m in West Sikkim, by Dzongri and Thangsing.",
+    "text": [
+      "The route runs from Gangtok to Yuksom, Tshoka, Phedang, Dzongri and Thangsing, then to base camp, Camp I and the summit of Mt. Thinchenkhang. It takes 18 nights and 19 days."
+    ],
+    "facts": [
+      {
+        "label": "Duration",
+        "value": "18 nights, 19 days"
+      },
+      {
+        "label": "Summit",
+        "value": "6,010 m"
+      },
+      {
+        "label": "Best time",
+        "value": "June to September, October to mid-November"
+      },
+      {
+        "label": "Starts",
+        "value": "Bagdogra"
+      }
+    ],
+    "itinerary": [
+      {
+        "title": "Bagdogra to Gangtok",
+        "by": "5 hrs by car"
+      },
+      {
+        "title": "Gangtok sightseeing and preparation"
+      },
+      {
+        "title": "Gangtok to Yuksom",
+        "stay": "Yuksom"
+      },
+      {
+        "title": "Yuksom to Tshoka",
+        "by": "7 hrs",
+        "alt": 3000
+      },
+      {
+        "title": "Tshoka to Phedang",
+        "by": "3 hrs",
+        "alt": 3450
+      },
+      {
+        "title": "Phedang to Dzongri",
+        "by": "4 hrs",
+        "alt": 4030
+      },
+      {
+        "title": "Dzongri to Thangsing",
+        "by": "5 hrs",
+        "alt": 3841
+      },
+      {
+        "title": "Thangsing to base camp",
+        "by": "3 hrs",
+        "alt": 4310
+      },
+      {
+        "title": "Base camp to Camp I and back",
+        "by": "5 hrs",
+        "alt": 4310,
+        "top": {
+          "name": "Camp I",
+          "alt": 5510
+        }
+      },
+      {
+        "title": "Base camp to Camp I",
+        "by": "4–5 hrs",
+        "alt": 5510
+      },
+      {
+        "title": "Extra day",
+        "alt": 5510
+      },
+      {
+        "title": "Summit day",
+        "text": "Climb from Camp I to the summit and return.",
+        "by": "7–8 hrs",
+        "alt": 5510,
+        "top": {
+          "name": "Mt. Thinchenkhang",
+          "alt": 6010
+        }
+      },
+      {
+        "title": "Camp I to base camp",
+        "by": "4–5 hrs",
+        "alt": 4310
+      },
+      {
+        "title": "Extra day",
+        "alt": 4310
+      },
+      {
+        "title": "Base camp, Goecha La, Thangsing and Lamune",
+        "by": "5–6 hrs"
+      },
+      {
+        "title": "Thangsing to Tshoka",
+        "by": "7 hrs",
+        "alt": 3050
+      },
+      {
+        "title": "Tshoka to Yuksom",
+        "by": "6 hrs",
+        "alt": 1780
+      },
+      {
+        "title": "Yuksom to Pelling",
+        "text": "Drive by Khecheopalri Lake.",
+        "stay": "Pelling"
+      },
+      {
+        "title": "Pelling to Darjeeling",
+        "text": "Drop in Darjeeling, where the trip ends."
+      }
+    ]
+  },
+  {
+    "slug": "mountain-biking",
+    "title": "Mountain Biking in Darjeeling",
+    "image": "biking",
+    "summary": "A full day on quality mountain bikes through villages, forest and hill temples.",
+    "text": [
+      "A bike is a good way to reach the temples, villages and jungle tracks that most visitors miss. We supply the mountain bikes and run the ride every day. Tell us your dates and we will arrange a departure for you."
+    ],
+    "facts": [
+      {
+        "label": "Duration",
+        "value": "1 day, 7–8 hours"
+      },
+      {
+        "label": "Hours",
+        "value": "8 am to 5 pm"
+      },
+      {
+        "label": "Group size",
+        "value": "2 to 12 people"
+      },
+      {
+        "label": "Highest point",
+        "value": "2,500 m"
+      },
+      {
+        "label": "Where",
+        "value": "Darjeeling"
+      }
+    ]
+  }
+]

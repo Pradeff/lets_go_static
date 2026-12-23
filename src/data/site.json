@@ -1,0 +1,63 @@
+{
+  "name": "Let’s Go Himalaya",
+  "company": "Lord Tours and Travels",
+  "url": "https://www.letsgohimalaya.com",
+  "email": "info@letsgohimalaya.com",
+  "emailAlt": "lordtravels@gmail.com",
+  "phones": [
+    {
+      "label": "Mr. Sonam",
+      "show": "+91 94750 77712",
+      "tel": "+919475077712"
+    },
+    {
+      "label": "Miss Phreja",
+      "show": "+91 98320 50419",
+      "tel": "+919832050419"
+    },
+    {
+      "label": "Office",
+      "show": "03592 202503",
+      "tel": "+913592202503"
+    }
+  ],
+  "whatsapp": {
+    "show": "+91 74279 32007",
+    "number": "917427932007"
+  },
+  "address": "Below Titanic Park, NH 10 National Highway, Gangtok, East Sikkim",
+  "registration": "40/TD/E/10/TA",
+  "facebook": "https://www.facebook.com/lordtravels",
+  "instagram": "https://www.instagram.com/lordtravels/",
+  "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g659796-d12498696-Reviews-Lord_Tours_Travels-Gangtok_East_Sikkim_Sikkim.html",
+  "bank": [
+    {
+      "label": "Account holder",
+      "value": "Lord Tours and Travels"
+    },
+    {
+      "label": "Account number",
+      "value": "50200021010528"
+    },
+    {
+      "label": "Account type",
+      "value": "Current"
+    },
+    {
+      "label": "Bank",
+      "value": "HDFC Bank, Gangtok branch, Sikkim"
+    },
+    {
+      "label": "IFSC code",
+      "value": "HDFC0000420 (for RTGS, IMPS and NEFT)"
+    },
+    {
+      "label": "Branch code",
+      "value": "The last six characters of the IFSC code"
+    },
+    {
+      "label": "MICR code",
+      "value": "737240002"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "logo": {
+    "source": "wp-content/uploads/2020/05/new-logo.png",
+    "alt": "Lord Tours and Travels, Gangtok, East Sikkim"
+  },
+  "badge-tourism": {
+    "source": "wp-content/uploads/2020/05/touri.jpg",
+    "alt": "Sikkim Tourism"
+  },
+  "badge-taas": {
+    "source": "wp-content/uploads/2020/05/taas.jpg",
+    "alt": "Travel Agents Association of Sikkim"
+  },
+  "kanchenjunga": {
+    "source": "wp-content/uploads/2020/05/1.jpg",
+    "alt": "First light on Mt. Kanchenjunga above a snow-covered ridge",
+    "focus": "46% 40%"
+  },
+  "tshoka-camp": {
+    "source": "wp-content/uploads/2020/05/2.jpg",
+    "alt": "Tents, yaks and two chortens in the mist at Tshoka",
+    "focus": "55% 70%"
+  },
+  "pandim": {
+    "source": "wp-content/uploads/2020/05/3.jpg",
+    "alt": "Mt. Pandim lit orange at dawn",
+    "focus": "35% 40%"
+  },
+  "phewa": {
+    "source": "wp-content/uploads/2020/05/5.jpg",
+    "alt": "Painted boats on Phewa Lake, Pokhara",
+    "focus": "80% 60%"
+  },
+  "dzongri-view": {
+    "source": "wp-content/uploads/2020/05/4.jpg",
+    "alt": "Prayer flags at Dzongri viewpoint with snow peaks behind",
+    "focus": "68% 50%"
+  },
+  "namche": {
+    "source": "wp-content/uploads/2020/05/6.jpg",
+    "alt": "The terraced roofs of Namche Bazaar",
+    "focus": "65% 60%"
+  },
+  "about": {
+    "source": "wp-content/uploads/2020/05/main-about.jpg",
+    "alt": "Guide in a green jacket with the Kanchenjunga range behind him",
+    "focus": "60% 60%"
+  },
+  "sikkim": {
+    "source": "wp-content/uploads/2020/05/main-sikkim.jpg",
+    "alt": "Walkers beside a frozen stream in a high valley in North Sikkim",
+    "focus": "40% 50%"
+  },
+  "darjeeling": {
+    "source": "wp-content/uploads/2020/05/main-darjeeling.jpg",
+    "alt": "War memorial at Batasia Loop, Darjeeling, facing Kanchenjunga",
+    "focus": "45% 50%"
+  },
+  "nepal": {
+    "source": "wp-content/uploads/2020/05/main-nepal111.jpg",
+    "alt": "Bouddhanath Stupa in Kathmandu strung with prayer flags at dusk",
+    "focus": "50% 50%"
+  },
+  "bhutan": {
+    "source": "wp-content/uploads/2020/05/main-bhutan.jpg",
+    "alt": "Punakha Dzong beside the river in Bhutan",
+    "focus": "68% 50%"
+  },
+  "taktsang": {
+    "source": "wp-content/uploads/2020/05/bhutan.jpg",
+    "alt": "Taktsang, the Tiger’s Nest monastery, on its cliff above Paro",
+    "focus": "55% 50%"
+  },
+  "yumthang": {
+    "source": "wp-content/uploads/2020/05/main-gallery.jpg",
+    "alt": "Yak grazing among primulas in a valley in North Sikkim",
+    "focus": "78% 50%"
+  },
+  "kupup": {
+    "source": "wp-content/uploads/2020/05/Kupup-Lake-Sikkim.jpg",
+    "alt": "Kupup Lake ringed with snow in East Sikkim",
+    "focus": "50% 45%"
+  },
+  "dzongri": {
+    "source": "wp-content/uploads/2020/05/Sikkim-Dzongri-Trek1.jpg",
+    "alt": "Stony riverbed and snow peaks on the Dzongri trek",
+    "focus": "45% 60%"
+  },
+  "goecha": {
+    "source": "wp-content/uploads/2020/05/goe.jpg",
+    "alt": "Kanchenjunga seen from the Goecha La trail",
+    "focus": "50% 50%"
+  },
+  "phokte": {
+    "source": "wp-content/uploads/2020/05/Phokte.jpg",
+    "alt": "Green valley below a glacier and snow peak"
+  },
+  "tea": {
+    "source": "wp-content/uploads/2020/05/darj-tea.jpg",
+    "alt": "Rows of tea bushes on a hillside",
+    "focus": "55% 50%"
+  },
+  "sandakphu": {
+    "source": "wp-content/uploads/2020/05/Sandakphu.jpg",
+    "alt": "Sunset over a sea of cloud from snow-covered Sandakphu",
+    "focus": "20% 60%"
+  },
+  "toy-train": {
+    "source": "wp-content/uploads/2020/05/Darjeeling-Eco-Tour.jpg",
+    "alt": "Darjeeling Himalayan Railway steam train rounding Batasia Loop",
+    "focus": "30% 60%"
+  },
+  "sanctuary": {
+    "source": "wp-content/uploads/2020/05/annapurna-sanctuary-trek-1.jpg",
+    "alt": "Trekker below Machhapuchhre on the Annapurna Sanctuary trail",
+    "focus": "60% 50%"
+  },
+  "nepal-trekkers": {
+    "source": "wp-content/uploads/2020/05/nepalltrekss.jpg",
+    "alt": "Trekkers with backpacks walking towards snow peaks in Nepal",
+    "focus": "25% 50%"
+  },
+  "langtang": {
+    "source": "wp-content/uploads/2020/05/Langtang-Trekking-1.jpg",
+    "alt": "Lodge and stone walls below the peaks of Langtang"
+  },
+  "mustang": {
+    "source": "wp-content/uploads/2020/05/upper-mustang-1.jpg",
+    "alt": "Village terraces and eroded cliffs in Upper Mustang"
+  },
+  "tinjurey": {
+    "source": "wp-content/uploads/2020/05/ti-banner.jpg",
+    "alt": "Paved path through pines and azaleas on the Tinjurey day trek",
+    "focus": "45% 60%"
+  },
+  "mainam-1": {
+    "source": "wp-content/uploads/2020/11/mt1.jpeg",
+    "alt": "Lit tents under the stars at the Mainam camp"
+  },
+  "mainam-2": {
+    "source": "wp-content/uploads/2020/11/mt2.jpeg",
+    "alt": "Sunrise over the hills on the Mainam trek"
+  },
+  "mainam-3": {
+    "source": "wp-content/uploads/2020/11/mt3.jpeg",
+    "alt": "Old trees in silhouette at dusk on Mainam"
+  },
+  "mainam-4": {
+    "source": "wp-content/uploads/2020/11/mt4.jpeg",
+    "alt": "Trekkers carrying camping gear up the Mainam trail"
+  },
+  "mainam-5": {
+    "source": "wp-content/uploads/2020/11/mt5.jpeg",
+    "alt": "Bamboo and weathered trees on Mainam with snow peaks beyond"
+  },
+  "paragliding": {
+    "source": "wp-content/uploads/2020/05/paragliding.jpg",
+    "alt": "Paraglider in a blue sky",
+    "focus": "42% 50%"
+  },
+  "rafting": {
+    "source": "wp-content/uploads/2020/05/riverrafting.jpg",
+    "alt": "Rafting crew in helmets and life jackets on a fast river",
+    "focus": "50% 50%"
+  },
+  "birdwatching": {
+    "source": "wp-content/uploads/2020/05/birdwatching.jpg",
+    "alt": "Birdwatcher looking through binoculars",
+    "focus": "55% 50%"
+  },
+  "expedition": {
+    "source": "wp-content/uploads/2020/05/expedition.jpg",
+    "alt": "Two climbers in down suits and oxygen masks above the clouds",
+    "focus": "35% 50%"
+  },
+  "biking": {
+    "source": "wp-content/uploads/2020/05/mountainbiking.jpg",
+    "alt": "Two mountain bikers riding below a snow-covered range",
+    "focus": "30% 50%"
+  },
+  "ganesh-tok": {
+    "source": "private-day/img/ganesh.jpg",
+    "alt": "The yellow and green Ganesh Tok temple above Gangtok"
+  },
+  "tsomgo": {
+    "source": "private-day/img/tsomgo.jpg",
+    "alt": "Tsomgo Lake with snow on its banks"
+  },
+  "baba-mandir": {
+    "source": "private-day/img/baba.jpg",
+    "alt": "Visitors outside Baba Harbhajan Singh Mandir"
+  },
+  "nathula": {
+    "source": "private-day/img/nathula.jpg",
+    "alt": "Snow below the border post at Nathula Pass"
+  },
+  "gallery-1": {
+    "source": "wp-content/uploads/2020/05/1-4.jpg",
+    "alt": "Last sunlight on Mt. Pandim"
+  },
+  "gallery-2": {
+    "source": "wp-content/uploads/2020/05/2-2.jpg",
+    "alt": "Pack horses carrying camp supplies up a stone trail"
+  },
+  "gallery-3": {
+    "source": "wp-content/uploads/2020/05/3-1.jpg",
+    "alt": "Trekker looking across to the Kanchenjunga range"
+  },
+  "gallery-4": {
+    "source": "wp-content/uploads/2020/05/4-1.jpg",
+    "alt": "High lake surrounded by fresh snow"
+  },
+  "gallery-5": {
+    "source": "wp-content/uploads/2020/05/5-1.jpg",
+    "alt": "Tailorbird perched on a leaf"
+  },
+  "gallery-6": {
+    "source": "wp-content/uploads/2020/05/6-1.jpg",
+    "alt": "Dew on a pink daphne flower"
+  },
+  "gallery-7": {
+    "source": "wp-content/uploads/2020/05/7.jpg",
+    "alt": "Frozen pond above a sea of cloud"
+  },
+  "gallery-8": {
+    "source": "wp-content/uploads/2020/05/8.jpg",
+    "alt": "Tsomgo Lake, partly frozen"
+  },
+  "gallery-9": {
+    "source": "wp-content/uploads/2020/05/9.jpg",
+    "alt": "Indian flag above the settlement at Baba Mandir"
+  },
+  "gallery-10": {
+    "source": "wp-content/uploads/2020/05/10.jpg",
+    "alt": "Frozen lake beside the road in East Sikkim"
+  },
+  "gallery-11": {
+    "source": "wp-content/uploads/2020/05/11.jpg",
+    "alt": "Steam engine of the Darjeeling Himalayan Railway"
+  },
+  "gallery-12": {
+    "source": "wp-content/uploads/2020/05/12.jpg",
+    "alt": "Row of golden prayer wheels"
+  },
+  "gallery-13": {
+    "source": "wp-content/uploads/2020/05/13.jpg",
+    "alt": "Path of red flowers leading to a small monastery"
+  },
+  "gallery-14": {
+    "source": "wp-content/uploads/2020/05/14.jpg",
+    "alt": "Seated Buddha statue at Ravangla"
+  },
+  "gallery-15": {
+    "source": "wp-content/uploads/2020/05/15.jpg",
+    "alt": "Trail along a green ridge"
+  },
+  "gallery-16": {
+    "source": "wp-content/uploads/2020/05/16.jpg",
+    "alt": "Offering vessel dressed with marigolds"
+  },
+  "gallery-17": {
+    "source": "wp-content/uploads/2020/05/17.jpg",
+    "alt": "Ranka Monastery near Gangtok"
+  },
+  "gallery-18": {
+    "source": "wp-content/uploads/2020/05/18.jpg",
+    "alt": "Baba Mandir after rain"
+  },
+  "gallery-19": {
+    "source": "wp-content/uploads/2020/05/19.jpg",
+    "alt": "Path through rhododendrons in Yumthang Valley"
+  },
+  "gallery-20": {
+    "source": "wp-content/uploads/2020/05/20.jpg",
+    "alt": "Yaks grazing on a high pasture"
+  },
+  "tsomgo-group-1": {
+    "source": "wp-content/uploads/2025/03/1.jpg",
+    "alt": "Tsomgo Lake group tour, photo 1 of 14"
+  },
+  "tsomgo-group-2": {
+    "source": "wp-content/uploads/2025/03/2.jpg",
+    "alt": "Tsomgo Lake group tour, photo 2 of 14"
+  },
+  "tsomgo-group-3": {
+    "source": "wp-content/uploads/2025/03/3.jpg",
+    "alt": "Tsomgo Lake group tour, photo 3 of 14"
+  },
+  "tsomgo-group-4": {
+    "source": "wp-content/uploads/2025/03/4.jpg",
+    "alt": "Tsomgo Lake group tour, photo 4 of 14"
+  },
+  "tsomgo-group-5": {
+    "source": "wp-content/uploads/2025/03/5.jpg",
+    "alt": "Tsomgo Lake group tour, photo 5 of 14"
+  },
+  "tsomgo-group-6": {
+    "source": "wp-content/uploads/2025/03/6.jpg",
+    "alt": "Tsomgo Lake group tour, photo 6 of 14"
+  },
+  "tsomgo-group-7": {
+    "source": "wp-content/uploads/2025/03/7.jpg",
+    "alt": "Tsomgo Lake group tour, photo 7 of 14"
+  },
+  "tsomgo-group-8": {
+    "source": "wp-content/uploads/2025/03/8.jpg",
+    "alt": "Tsomgo Lake group tour, photo 8 of 14"
+  },
+  "tsomgo-group-9": {
+    "source": "wp-content/uploads/2025/03/9.jpg",
+    "alt": "Tsomgo Lake group tour, photo 9 of 14"
+  },
+  "tsomgo-group-10": {
+    "source": "wp-content/uploads/2025/03/10.jpg",
+    "alt": "Tsomgo Lake group tour, photo 10 of 14"
+  },
+  "tsomgo-group-11": {
+    "source": "wp-content/uploads/2025/03/11.jpg",
+    "alt": "Tsomgo Lake group tour, photo 11 of 14"
+  },
+  "tsomgo-group-12": {
+    "source": "wp-content/uploads/2025/03/12.jpg",
+    "alt": "Tsomgo Lake group tour, photo 12 of 14"
+  },
+  "tsomgo-group-13": {
+    "source": "wp-content/uploads/2025/03/13.jpg",
+    "alt": "Tsomgo Lake group tour, photo 13 of 14"
+  },
+  "tsomgo-group-14": {
+    "source": "wp-content/uploads/2025/03/14.jpg",
+    "alt": "Tsomgo Lake group tour, photo 14 of 14"
+  },
+  "tinjurey-1": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.52.26_cd7984c9.jpg",
+    "alt": "Stone steps up to a viewing pavilion on the Tinjurey trek"
+  },
+  "tinjurey-2": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.52.26_1ae8bce9.jpg",
+    "alt": "Tinjurey day trek, photo 2 of 21"
+  },
+  "tinjurey-3": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.52.25_3467156c.jpg",
+    "alt": "Tinjurey day trek, photo 3 of 21"
+  },
+  "tinjurey-4": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.52.05_641f9864.jpg",
+    "alt": "Tinjurey day trek, photo 4 of 21"
+  },
+  "tinjurey-5": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.52.03_41895fc1.jpg",
+    "alt": "Tinjurey day trek, photo 5 of 21"
+  },
+  "tinjurey-6": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.52.00_aa32136d.jpg",
+    "alt": "Tinjurey day trek, photo 6 of 21"
+  },
+  "tinjurey-7": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.58_89723a65-1.jpg",
+    "alt": "Tinjurey day trek, photo 7 of 21"
+  },
+  "tinjurey-8": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.57_dce889eb-1.jpg",
+    "alt": "Tinjurey day trek, photo 8 of 21"
+  },
+  "tinjurey-9": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.52_1203aa66-1.jpg",
+    "alt": "Tinjurey day trek, photo 9 of 21"
+  },
+  "tinjurey-10": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.48_e0db9f0f-1.jpg",
+    "alt": "Tinjurey day trek, photo 10 of 21"
+  },
+  "tinjurey-11": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.40_ccec7c2e-1.jpg",
+    "alt": "Tinjurey day trek, photo 11 of 21"
+  },
+  "tinjurey-12": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.34_4f36b834-1.jpg",
+    "alt": "Tinjurey day trek, photo 12 of 21"
+  },
+  "tinjurey-13": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.51.18_c9949cb4-1.jpg",
+    "alt": "Rest house on a grassy hill on the Tinjurey trek"
+  },
+  "tinjurey-14": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.50.53_ae7d52b4-1.jpg",
+    "alt": "Tinjurey day trek, photo 14 of 21"
+  },
+  "tinjurey-15": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.50.51_1d9adf1b-1.jpg",
+    "alt": "Tinjurey day trek, photo 15 of 21"
+  },
+  "tinjurey-16": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.50.37_0ad43be0-1.jpg",
+    "alt": "Tinjurey day trek, photo 16 of 21"
+  },
+  "tinjurey-17": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.50.34_7a005f7b-1.jpg",
+    "alt": "Tinjurey day trek, photo 17 of 21"
+  },
+  "tinjurey-18": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.50.33_c0f07ed0-1.jpg",
+    "alt": "Tinjurey day trek, photo 18 of 21"
+  },
+  "tinjurey-19": {
+    "source": "wp-content/uploads/2024/05/WhatsApp-Image-2024-05-03-at-10.49.11_316ad996-1.jpg",
+    "alt": "Tinjurey day trek, photo 19 of 21"
+  },
+  "tinjurey-20": {
+    "source": "wp-content/uploads/2025/03/WhatsApp-Image-2025-03-10-at-00.33.46_480d534e.jpg",
+    "alt": "Tinjurey day trek, photo 20 of 21"
+  },
+  "tinjurey-21": {
+    "source": "wp-content/uploads/2025/03/WhatsApp-Image-2025-03-10-at-00.33.52_3ffd7566.jpg",
+    "alt": "Trekkers and two dogs on the forest trail to Tinjurey"
+  }
+}
