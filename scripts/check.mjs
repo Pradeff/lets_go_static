@@ -3,7 +3,7 @@
 import { readFile } from "node:fs/promises";
 
 const base = (process.argv[2] ?? "http://localhost:8000").replace(/\/$/, "");
-const site = JSON.parse(await readFile("src/data/site.json", "utf8")).url;
+const site = JSON.parse(await readFile("data/site.json", "utf8")).url;
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
 const get = (path, options) => fetch(base + path, { redirect: "manual", ...options });
@@ -39,14 +39,14 @@ while (queue.length) {
   for (const [, hash] of body.matchAll(/href="#([^"]+)"/g)) expect(ids.includes(hash), `${path} links to missing #${hash}`);
   for (const [, attribute, value] of html.matchAll(/\s(href|src|poster|srcSet|srcset)="(\/[^"]*)"/g)) {
     const links = attribute.toLowerCase() === "srcset" ? value.split(",").map((s) => s.trim().split(" ")[0]) : [value];
-    for (const link of links.map((l) => decode(l).split("#")[0])) /\.\w+(\?.*)?$/.test(link) ? files.set(link, path) : link.startsWith("//") || queue.push(link);
+    for (const link of links.map((l) => decode(l).split("#")[0])) /\.\w+(\?.*)?$/.test(link) ? files.set(link, path) : link.startsWith("//") || queue.push(link.split("?")[0]);
   }
 }
 for (const [file, page] of files) expect((await get(file, { method: "HEAD" })).status === 200, `${page} uses missing file ${file}`);
 for (const path of pages) expect(map.includes(path) || path === "/tours/darjeeling-tours-darjeeling-and-sikkim/", `${path} is not in the sitemap`);
 
 // 404s and old WordPress addresses need Apache, so they are skipped on `npm run preview`
-const rules = [...(await readFile("public/.htaccess", "utf8")).matchAll(/^RewriteRule \^([\w\\/-]+)\/\?\$ (\S+) \[(R=301|G),L\]$/gm)].map((m) => [m[0], m[1].replaceAll('\\', ''), m[2], m[3]]);
+const rules = [...(await readFile(".htaccess", "utf8")).matchAll(/^RewriteRule \^([\w\\/-]+)\/\?\$ (\S+) \[(R=301|G),L\]$/gm)].map((m) => [m[0], m[1].replaceAll('\\', ''), m[2], m[3]]);
 const apache = (await get("/")).headers.get("server")?.includes("Apache");
 if (apache) expect((await get("/no-such-page/")).status === 404, "Unknown pages do not return 404");
 if (apache) for (const [, old, to, flag] of rules) {

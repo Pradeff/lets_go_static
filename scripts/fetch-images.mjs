@@ -5,9 +5,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const source = process.argv[2] ?? "https://www.letsgohimalaya.com/";
-const photos = JSON.parse(await readFile("src/data/photos.json", "utf8"));
-const tours = JSON.parse(await readFile("src/data/tours.json", "utf8"));
-const sizesFile = "src/data/photo-sizes.json";
+const photos = JSON.parse(await readFile("data/photos.json", "utf8"));
+const tours = JSON.parse(await readFile("data/tours.json", "utf8"));
+const sizesFile = "data/photo-sizes.json";
 const sizes = JSON.parse(await readFile(sizesFile, "utf8"));
 const videoFolder = { "vid-1": "2020/05" };
 const failed = [];
@@ -18,12 +18,12 @@ async function download(path) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-await mkdir("public/photos", { recursive: true });
+await mkdir("photos", { recursive: true });
 for (const [key, { source: path }] of Object.entries(photos)) {
-  if (sizes[key] && existsSync(`public/photos/${key}.webp`)) continue;
+  if (sizes[key] && existsSync(`photos/${key}.webp`)) continue;
   try {
     const original = sharp(await download(path)).rotate();
-    const save = (width, name) => original.clone().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(`public/photos/${name}.webp`);
+    const save = (width, name) => original.clone().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(`photos/${name}.webp`);
     const full = await save(1920, key);
     for (const width of [480, 640, 960]) if (width < full.width) await save(width, `${key}-${width}`);
     sizes[key] = [full.width, full.height];
@@ -35,11 +35,11 @@ for (const [key, { source: path }] of Object.entries(photos)) {
 }
 await writeFile(sizesFile, `${JSON.stringify(sizes, null, 2)}\n`);
 
-await mkdir("public/videos", { recursive: true });
+await mkdir("videos", { recursive: true });
 for (const video of tours.flatMap((t) => t.videos ?? [])) {
-  if (existsSync(`public/videos/${video}.mp4`)) continue;
+  if (existsSync(`videos/${video}.mp4`)) continue;
   const path = `wp-content/uploads/${videoFolder[video] ?? "2025/03"}/${video}.mp4`;
-  try { await writeFile(`public/videos/${video}.mp4`, await download(path)); } catch (error) { failed.push(path); console.log("FAILED ", path, error.message); }
+  try { await writeFile(`videos/${video}.mp4`, await download(path)); } catch (error) { failed.push(path); console.log("FAILED ", path, error.message); }
 }
 
 console.log(`\n${Object.keys(sizes).length} of ${Object.keys(photos).length} photos are ready.`);

@@ -1,11 +1,14 @@
-node_modules
-.next
-out
-next-env.d.ts
-*.tsbuildinfo
+# Dependencies (only needed to build CSS and run the helper scripts)
+node_modules/
+
+# assets/app.css is committed on purpose: the host runs PHP only, with no Node.js to build it
+
+# Secrets and logs
 .env*
 *.log
-.DS_Store
-Thumbs.db
+
+# Editors and operating systems
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,275 @@
+// Everything that moves on the site. The PHP pages are complete without it; this only adds behaviour.
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Dialogs: [data-dialog-open="id"] opens, [data-dialog-close] closes, a click on the backdrop closes a [data-light-dismiss] dialog
+document.addEventListener("click", (e) => {
+  const opener = e.target.closest("[data-dialog-open]");
+  if (opener) document.getElementById(opener.dataset.dialogOpen).showModal();
+  if (e.target.closest("[data-dialog-close]") || e.target.matches("dialog[data-light-dismiss]") || e.target.closest("#drawer a")) e.target.closest("dialog")?.close();
+});
+
+// Header dropdowns: one open at a time; Escape or a click elsewhere closes them
+const nav = $("[data-nav]");
+const closeMenus = () => $$("[data-menu][aria-expanded=true]", nav).forEach((b) => { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; });
+nav?.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-menu]");
+  if (!button) return;
+  const open = button.getAttribute("aria-expanded") !== "true";
+  closeMenus();
+  if (open) { button.setAttribute("aria-expanded", "true"); button.nextElementSibling.hidden = false; }
+});
+document.addEventListener("pointerdown", (e) => nav?.contains(e.target) || closeMenus());
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenus());
+
+// Back to top
+const toTop = $("[data-back-to-top]");
+const checkTop = () => {
+  const show = scrollY > 600;
+  ["pointer-events-none", "translate-y-2", "opacity-0"].forEach((c) => toTop.classList.toggle(c, !show));
+  toTop.tabIndex = show ? 0 : -1;
+  toTop.setAttribute("aria-hidden", String(!show));
+};
+checkTop();
+addEventListener("scroll", checkTop, { passive: true });
+toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); $("#main").focus({ preventScroll: true }); });
+
+// Carousels scroll natively; the buttons only call scrollBy
+for (const carousel of $$("[data-carousel]")) {
+  const row = $("ul", carousel);
+  const [prev, next] = $$("[data-move]", carousel);
+  const measure = () => { prev.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
+  row.addEventListener("scroll", measure, { passive: true });
+  new ResizeObserver(measure).observe(row);
+  carousel.addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b) row.scrollBy({ left: b.dataset.move * row.clientWidth * 0.8, behavior: "smooth" }); });
+}
+
+// Home hero: later photos come out of their <template> on hover or focus, before they are shown
+const hero = $("[data-hero]");
+if (hero) {
+  const texts = JSON.parse(hero.dataset.hero);
+  const load = (i) => { const t = $(`template[data-later="${i}"]`, hero); t?.replaceWith(t.content.cloneNode(true)); };
+  const slideOf = (e) => e.target.closest?.("[data-slide]")?.dataset.slide;
+  hero.addEventListener("pointerover", (e) => slideOf(e) && load(slideOf(e)));
+  hero.addEventListener("focusin", (e) => slideOf(e) && load(slideOf(e)));
+  hero.addEventListener("click", (e) => {
+    const i = slideOf(e);
+    if (i === undefined) return;
+    load(i);
+    $$("[data-photo]", hero).forEach((p) => p.classList.toggle("opacity-0", p.dataset.photo !== i));
+    $$("[data-slide]", hero).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.slide === i)));
+    const t = texts[i];
+    $("[data-heading]", hero).textContent = t.heading;
+    $("[data-text]", hero).textContent = t.text;
+    $("[data-caption]", hero).textContent = t.caption;
+    Object.assign($("[data-link]", hero), { href: t.href, textContent: t.link });
+  });
+}
+
+// Tabs (the trek comparison on the home page)
+for (const tabs of $$("[data-tabs]")) {
+  tabs.addEventListener("click", (e) => {
+    const tab = e.target.closest("[data-tab]");
+    if (!tab) return;
+    $$("[data-tab]", tabs).forEach((b) => b.setAttribute("aria-pressed", String(b === tab)));
+    $$("[data-panel]", tabs).forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+  });
+}
+
+// Elevation charts: drag along the line, or use the slider under it
+for (const chart of $$("[data-elevation]")) {
+  const points = JSON.parse(chart.dataset.elevation);
+  const input = $("input", chart), track = $("[data-track]", chart);
+  const show = (i) => {
+    const p = points[i];
+    input.value = i;
+    input.setAttribute("aria-valuetext", p.text);
+    $("[data-alt]", chart).textContent = p.alt;
+    $("[data-head]", chart).textContent = p.head;
+    $("[data-name]", chart).textContent = p.name;
+    $("[data-line]", chart).style.left = `${p.x}%`;
+    Object.assign($("[data-dot]", chart).style, { left: `${p.x}%`, top: `${p.y}%` });
+  };
+  const pick = (e) => { const box = track.getBoundingClientRect(); show(Math.max(0, Math.min(points.length - 1, Math.round(((e.clientX - box.left) / box.width) * (points.length - 1))))); };
+  input.addEventListener("input", () => show(+input.value));
+  track.addEventListener("pointermove", pick);
+  track.addEventListener("pointerdown", pick);
+}
+
+// Photo galleries open in Fancybox, which is loaded on the first click
+let fancybox;
+const loadFancybox = () => (fancybox ??= new Promise((resolve, reject) => {
+  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/vendor/fancybox.css" }));
+  document.head.append(Object.assign(document.createElement("script"), { src: "/assets/vendor/fancybox.umd.js", onload: () => resolve(window.Fancybox), onerror: reject }));
+}));
+document.addEventListener("click", async (e) => {
+  const link = e.target.closest("[data-gallery] a");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return; // let the visitor open the photo in a new tab
+  e.preventDefault();
+  const links = $$("a", link.closest("[data-gallery]"));
+  try {
+    (await loadFancybox()).show(links.map((a) => ({ src: a.href, caption: a.dataset.caption, type: "image" })), { startIndex: links.indexOf(link) });
+  } catch { location.href = link.href; }
+});
+
+// All trips: filters and sorting fetch the filtered page and swap the list in place, so the page does not jump
+const explorer = $("[data-explorer]");
+async function explore(url) {
+  const focused = document.activeElement?.dataset.key;
+  try {
+    const page = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
+    for (const part of $$("[data-swap]", page)) $(`[data-swap="${part.dataset.swap}"]`, explorer).innerHTML = part.innerHTML;
+    history.replaceState(null, "", url);
+    if (focused) ($(`[data-key="${focused}"]`, explorer) ?? $("[data-swap=filters] a", explorer))?.focus();
+  } catch { location.href = url; }
+}
+explorer?.addEventListener("click", (e) => {
+  const link = e.target.closest("a[data-key]");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  explore(link.href);
+});
+explorer?.addEventListener("change", (e) => {
+  const form = e.target.closest("form");
+  if (e.target.matches("[data-autosubmit]")) explore(`${form.action}?${new URLSearchParams(new FormData(form))}`);
+});
+
+// Enquiry form: sends in the background and shows the server's errors next to each field
+for (const box of $$("[data-enquiry]")) {
+  const form = $("form", box), summary = $("[data-summary]", form), submit = $("[type=submit]", form);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $$("[data-error]", form).forEach((p) => p.remove());
+    $$("[aria-invalid]", form).forEach((el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
+    summary.hidden = true;
+    submit.disabled = true;
+    $("svg", submit).classList.remove("hidden");
+    $("span", submit).textContent = "Sending…";
+    let errors;
+    try {
+      const result = await (await fetch(form.action, { method: "POST", body: new FormData(form) })).json();
+      if (result.ok) return box.replaceChildren($("template[data-sent]", box).content.cloneNode(true));
+      errors = { form: "Check the fields marked below and send again.", ...result.errors };
+    } catch {
+      errors = { form: "Your enquiry could not be sent. Please use WhatsApp or email below. Your details are still in the form." };
+    }
+    submit.disabled = false;
+    $("svg", submit).classList.add("hidden");
+    $("span", submit).textContent = "Send enquiry";
+    for (const [name, message] of Object.entries(errors)) {
+      if (name === "form") continue;
+      const dates = name === "start" || name === "end";
+      const field = dates ? $("[data-dates] [data-open]", form) : form.elements[name];
+      if (!field || $(`#e-${dates ? "dates" : name}`, form)) continue;
+      const p = Object.assign(document.createElement("p"), { id: `e-${dates ? "dates" : name}`, className: "mt-1 text-rhodo-700", textContent: message });
+      p.dataset.error = "";
+      (dates ? field.parentElement : field).after(p);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", p.id);
+    }
+    summary.textContent = errors.form;
+    summary.hidden = false;
+    summary.focus();
+  });
+}
+
+// Date range picker: a calendar in a dialog, Monday first, no days before today
+for (const box of $$("[data-dates]")) {
+  const dialog = $("dialog", box), calendar = $("[data-calendar]", box), monthTemplate = $("template[data-month]", box);
+  const [startInput, endInput] = $$("input[type=hidden]", box);
+  let from = null, to = null, view, months = 1, today;
+  const iso = (d) => (d ? d.toLocaleDateString("en-CA") : ""); // YYYY-MM-DD in the visitor's own time zone
+  const nice = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const sameDay = (a, b) => a && b && a.getTime() === b.getTime();
+
+  function update() {
+    startInput.value = iso(from);
+    endInput.value = iso(to);
+    const value = from ? `${nice(from)} – ${to ? nice(to) : "choose a departure date"}` : "";
+    const shown = $("#v-dates", box);
+    shown.textContent = value || "Choose your start and departure dates";
+    shown.classList.toggle("text-stone", !value);
+    $("button[data-clear]", box).hidden = !from;
+    const nights = from && to ? Math.round((to - from) / 864e5) : 0;
+    $("[data-hint]", box).textContent = !from ? "Tap the day you arrive" : !to ? "Now tap the day you leave" : `${nights + 1} days, ${nights} ${nights === 1 ? "night" : "nights"}`;
+    if (dialog.open) draw();
+  }
+
+  function draw() {
+    calendar.replaceChildren();
+    for (let m = 0; m < months; m++) {
+      const first = new Date(view.getFullYear(), view.getMonth() + m, 1);
+      const month = monthTemplate.content.cloneNode(true);
+      $("[data-title]", month).textContent = first.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+      const [back, forward] = $$("[data-step]", month);
+      back.disabled = first <= new Date(today.getFullYear(), today.getMonth(), 1);
+      back.hidden = m > 0;
+      forward.hidden = m < months - 1;
+      const grid = $("[data-days]", month);
+      for (const name of ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]) {
+        const label = Object.assign(document.createElement("span"), { className: "py-2 text-sm text-stone", textContent: name });
+        label.setAttribute("aria-hidden", "true"); // each day button says its full date
+        grid.append(label);
+      }
+      for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.append(document.createElement("span"));
+      for (let d = new Date(first); d.getMonth() === first.getMonth(); d.setDate(d.getDate() + 1)) {
+        const day = new Date(d), cell = document.createElement("div"), button = document.createElement("button");
+        const ends = sameDay(day, from) || sameDay(day, to);
+        if (from && to && day >= from && day <= to && from < to) cell.className = `in-range ${sameDay(day, from) ? "range-start" : ""} ${sameDay(day, to) ? "range-end" : ""}`;
+        Object.assign(button, { type: "button", className: "day", textContent: day.getDate(), disabled: day < today, tabIndex: -1 });
+        button.dataset.date = iso(day);
+        button.setAttribute("aria-label", day.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+        button.setAttribute("aria-selected", String(!!ends));
+        if (sameDay(day, today)) button.setAttribute("aria-current", "date");
+        cell.append(button);
+        grid.append(cell);
+      }
+      calendar.append(month);
+    }
+    const focusable = $(`[data-date="${iso(from)}"]`, calendar) ?? $(`[data-date="${iso(today)}"]`, calendar) ?? $(".day:not(:disabled)", calendar);
+    if (focusable) focusable.tabIndex = 0;
+  }
+
+  const focusDate = (date) => {
+    if (date < today) return;
+    const months0 = (date.getFullYear() - view.getFullYear()) * 12 + date.getMonth() - view.getMonth();
+    if (months0 < 0 || months0 >= months) { view = new Date(date.getFullYear(), date.getMonth(), 1); draw(); }
+    $$(".day", calendar).forEach((b) => (b.tabIndex = -1));
+    const button = $(`[data-date="${iso(date)}"]`, calendar);
+    button.tabIndex = 0;
+    button.focus();
+  };
+
+  $("[data-open]", box).addEventListener("click", () => {
+    today = new Date();
+    today.setHours(0, 0, 0, 0);
+    months = matchMedia("(min-width: 640px)").matches ? 2 : 1;
+    view = new Date((from ?? today).getFullYear(), (from ?? today).getMonth(), 1);
+    draw();
+    dialog.showModal();
+    $("[tabindex='0']", calendar)?.focus();
+  });
+  calendar.addEventListener("click", (e) => {
+    const step = e.target.closest("[data-step]");
+    if (step) { view = new Date(view.getFullYear(), view.getMonth() + +step.dataset.step, 1); return draw(); }
+    const button = e.target.closest(".day");
+    if (!button) return;
+    const [y, m, d] = button.dataset.date.split("-").map(Number);
+    const day = new Date(y, m - 1, d);
+    if (!from || to) [from, to] = [day, null];
+    else if (day < from) [from, to] = [day, from];
+    else to = day;
+    update();
+    $(`[data-date="${iso(day)}"]`, calendar)?.focus();
+  });
+  calendar.addEventListener("keydown", (e) => {
+    const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    const button = e.target.closest(".day");
+    if (!move || !button) return;
+    e.preventDefault();
+    const [y, m, d] = button.dataset.date.split("-").map(Number);
+    focusDate(new Date(y, m - 1, d + move));
+  });
+  $$("[data-clear]", box).forEach((b) => b.addEventListener("click", () => { from = to = null; update(); }));
+}
