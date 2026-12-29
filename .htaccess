@@ -6,6 +6,12 @@ AddDefaultCharset utf-8
 ErrorDocument 410 /index.php
 
 RewriteEngine On
+# Only the methods the site uses; no form needs more than 100 KB
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST|OPTIONS)$
+RewriteRule ^ - [F,L]
+LimitRequestBody 102400
+# Common scanner probes for files this site never has
+RewriteRule (^|/)(wp-login|xmlrpc|wp-admin|phpmyadmin|\.git|\.env|composer\.(json|lock)|vendor/) - [F,L,NC]
 
 # Live domain only: always https://www.
 RewriteCond %{HTTP_HOST} ^(www\.)?letsgohimalaya\.com$ [NC]
@@ -21,7 +27,7 @@ RewriteRule \.(bak|old|orig|swp|sql|log|ini|env|lock|md|map)$ - [F,L,NC]
 RewriteRule ^(app|components|lib|data|src|scripts|node_modules)(/|$) - [F,L]
 RewriteRule ^package(-lock)?\.json$ - [F,L]
 RewriteCond %{REQUEST_URI} \.php$
-RewriteRule !^(index|api/enquiry)\.php$ - [F,L]
+RewriteRule !^(index|api/enquiry|api/captcha)\.php$ - [F,L]
 
 # Old WordPress addresses. [G] = removed for good
 RewriteRule ^faq/[a-z0-9-]{30,}/?$ - [G,L]
@@ -179,8 +185,10 @@ Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
 Header always set Cross-Origin-Opener-Policy "same-origin"
-# All scripts are files; 'inline-speculation-rules' allows only the prerender rules in <head>. Inline styles: object-position and chart positions
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+Header always set Cross-Origin-Resource-Policy "same-origin"
+Header always set X-Permitted-Cross-Domain-Policies "none"
+# Scripts are files, except the prerender rules ('inline-speculation-rules') and the theme script in <head> (its sha256; change the hash if you edit it). Inline styles: object-position and chart positions
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'inline-speculation-rules' 'sha256-SToGD2gyORkLrjOaQGYwpgOEPPb30dKInWWLgKrpD/A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 <If "%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'">
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </If>

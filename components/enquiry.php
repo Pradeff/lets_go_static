@@ -13,7 +13,7 @@ function enquiry_form(?string $trip = null, bool $compact = false): void
     <?php }; ?>
     <div data-enquiry>
     <form action="/api/enquiry.php" method="post" class="grid gap-4 <?= $compact ? '' : 'sm:grid-cols-2' ?>">
-      <p data-summary tabindex="-1" role="alert" hidden class="col-span-full rounded-xl bg-rhodo-50 p-4 text-rhodo-700"></p>
+      <p data-summary tabindex="-1" role="alert" hidden class="col-span-full rounded-xl bg-rhodo-50 p-4 text-accent"></p>
       <div aria-hidden="true" class="absolute -left-[999rem]"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <?php if ($trip): ?><input type="hidden" name="trip" value="<?= e($trip) ?>">
       <?php else: ?>
@@ -23,16 +23,33 @@ function enquiry_form(?string $trip = null, bool $compact = false): void
       <?php endif ?>
       <?php $field('name', 'Your name', ['required' => true, 'autocomplete' => 'name', 'minlength' => 2, 'maxlength' => 80]) ?>
       <?php $field('email', 'Email', ['type' => 'email', 'required' => true, 'autocomplete' => 'email']) ?>
-      <?php $field('phone', 'Phone, with country code', ['type' => 'tel', 'required' => true, 'autocomplete' => 'tel', 'maxlength' => 20]) ?>
-      <?php $field('people', 'Number of people', ['type' => 'number', 'min' => 1, 'max' => 100, 'inputmode' => 'numeric']) ?>
+      <?php $field('phone', 'Phone', ['type' => 'tel', 'required' => true, 'autocomplete' => 'tel', 'maxlength' => 20]) ?>
+      <div>
+        <label for="f-people" class="mb-1.5 block font-semibold">Number of people<span class="font-normal text-stone"> (optional)</span></label>
+        <div data-stepper class="flex gap-2">
+          <button type="button" data-step-by="-1" aria-label="One person fewer" aria-controls="f-people" class="grid size-11 shrink-0 place-items-center rounded-xl border border-[#8397a1] bg-paper hover:bg-lake-50"><?= icon('minus', 'size-5') ?></button>
+          <input id="f-people" name="people" type="number" min="1" max="100" inputmode="numeric" class="field text-center [appearance:textfield] aria-invalid:border-rhodo-600 [&::-webkit-inner-spin-button]:appearance-none">
+          <button type="button" data-step-by="1" aria-label="One more person" aria-controls="f-people" class="grid size-11 shrink-0 place-items-center rounded-xl border border-[#8397a1] bg-paper hover:bg-lake-50"><?= icon('plus', 'size-5') ?></button>
+        </div>
+      </div>
       <?php date_range_field() ?>
       <div class="col-span-full"><label for="f-message" class="mb-1.5 block font-semibold">Your requirements<span class="font-normal text-stone"> (optional)</span></label><textarea id="f-message" name="message" rows="<?= $compact ? 3 : 4 ?>" maxlength="3000" class="field"></textarea></div>
+      <div data-captcha class="col-span-full">
+        <label for="f-captcha" class="mb-1.5 block font-semibold">Security code</label>
+        <div class="flex flex-wrap items-center gap-2">
+          <img data-captcha-img alt="Security code: 5 digits" width="180" height="56" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="skeleton h-14 w-45 rounded-xl">
+          <button type="button" data-captcha-new aria-label="Show a new code" class="grid size-11 place-items-center rounded-xl border border-[#8397a1] bg-paper hover:bg-lake-50"><?= icon('refresh-cw', 'size-5') ?></button>
+          <input id="f-captcha" name="captcha" required inputmode="numeric" autocomplete="off" maxlength="5" pattern="\d{5}" aria-describedby="h-captcha" class="field w-36 text-center text-lg tracking-[0.3em] aria-invalid:border-rhodo-600">
+        </div>
+        <input type="hidden" name="captcha_token">
+        <p id="h-captcha" class="mt-1.5 text-sm text-stone">Type the 5 digits in the picture. Hard to read? Show a new code, or message us on WhatsApp.</p>
+      </div>
       <div class="col-span-full">
         <button type="submit" class="btn-primary w-full disabled:opacity-70 sm:w-auto"><?= icon('loader-circle', 'hidden size-5 animate-spin') ?><span>Send enquiry</span></button>
         <p class="mt-3 text-[0.95rem] text-stone">We use your details only to reply. <a href="/privacy-policy/" class="link">Privacy</a>. You can also write to <a href="mailto:<?= e($site['email']) ?>" class="link"><?= e($site['email']) ?></a> or <a href="<?= $whatsapp ?>" target="_blank" rel="noopener" class="link">WhatsApp</a>.</p>
       </div>
     </form>
-    <template data-sent><div role="status" class="rounded-card bg-lake-50 p-7"><?= icon('circle-check', 'size-9 text-[#0f7a40]') ?><h3 class="mt-3">Enquiry sent</h3><p class="mt-2">Thank you. We will reply by email or phone. If it is urgent, message us on <a href="<?= $whatsapp ?>" target="_blank" rel="noopener" class="link">WhatsApp</a>.</p></div></template>
+    <template data-sent><div role="status" class="rounded-card bg-lake-50 p-7"><?= icon('circle-check', 'size-9 text-[#0f7a40]') ?><h3 class="mt-3">Enquiry sent</h3><p class="mt-2">Thank you. We will reply by email or phone. For a faster reply you can also send the same details on WhatsApp.</p><a data-wa href="<?= $whatsapp ?>" target="_blank" rel="noopener" class="btn mt-4 bg-[#0f7a40] text-white hover:bg-[#0b6033]"><?= brand('whatsapp') ?>Send on WhatsApp</a></div></template>
     </div>
 <?php }
 
@@ -44,12 +61,12 @@ function date_range_field(): void
         <input type="hidden" name="start"><input type="hidden" name="end">
         <div class="relative">
           <button type="button" data-open aria-haspopup="dialog" aria-labelledby="l-dates v-dates" class="field flex items-center gap-3 pr-11 text-left aria-invalid:border-rhodo-600">
-            <?= icon('calendar-days', 'size-5 shrink-0 text-rhodo-600') ?>
+            <?= icon('calendar-days', 'size-5 shrink-0 text-accent') ?>
             <span id="v-dates" class="text-stone">Choose your start and departure dates</span>
           </button>
           <button type="button" data-clear hidden aria-label="Clear dates" class="absolute top-1/2 right-1.5 grid size-8 -translate-y-1/2 place-items-center rounded-full hover:bg-lake-50"><?= icon('x', 'size-4') ?></button>
         </div>
-        <dialog id="d-dates" data-light-dismiss aria-labelledby="h-dates" class="m-auto w-full max-w-none bg-white text-lake-950 backdrop:bg-lake-950/60 max-sm:mb-0 max-sm:rounded-t-panel sm:w-fit sm:rounded-panel">
+        <dialog id="d-dates" data-light-dismiss aria-labelledby="h-dates" class="m-auto w-full max-w-none bg-paper text-ink backdrop:bg-lake-950/60 max-sm:mb-0 max-sm:rounded-t-panel sm:w-fit sm:rounded-panel">
           <div class="p-4 sm:p-6">
             <div class="mb-2 flex items-center justify-between gap-4">
               <div>
@@ -61,7 +78,7 @@ function date_range_field(): void
             <div data-calendar class="mx-auto flex w-fit flex-wrap justify-center gap-6"></div>
             <template data-month>
               <div class="w-70">
-                <div class="mb-2 flex h-11 items-center justify-between"><p data-title class="pl-2 font-bold"></p><div data-month-nav class="flex"><button type="button" data-step="-1" aria-label="Previous month" class="grid size-10 place-items-center rounded-full text-rhodo-600 hover:bg-lake-50 disabled:opacity-35"><?= icon('chevron-left', 'size-5') ?></button><button type="button" data-step="1" aria-label="Next month" class="grid size-10 place-items-center rounded-full text-rhodo-600 hover:bg-lake-50"><?= icon('chevron-right', 'size-5') ?></button></div></div>
+                <div class="mb-2 flex h-11 items-center justify-between"><p data-title class="pl-2 font-bold"></p><div data-month-nav class="flex"><button type="button" data-step="-1" aria-label="Previous month" class="grid size-10 place-items-center rounded-full text-accent hover:bg-lake-50 disabled:opacity-35"><?= icon('chevron-left', 'size-5') ?></button><button type="button" data-step="1" aria-label="Next month" class="grid size-10 place-items-center rounded-full text-accent hover:bg-lake-50"><?= icon('chevron-right', 'size-5') ?></button></div></div>
                 <div data-days class="grid grid-cols-7 text-center"></div>
               </div>
             </template>

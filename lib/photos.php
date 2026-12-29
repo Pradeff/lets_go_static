@@ -36,7 +36,7 @@ function img(string $name, string $sizes, string $class = '', ?string $alt = nul
     $p = photo($name);
     $attrs = ['src' => $p['src'], 'srcset' => $p['srcset'], 'sizes' => $p['srcset'] ? $sizes : null, 'width' => $p['width'], 'height' => $p['height'], 'alt' => $alt ?? $p['alt'],
         'style' => isset($p['focus']) ? "object-position:{$p['focus']}" : null, 'loading' => $priority ? 'eager' : 'lazy', 'fetchpriority' => $priority ? 'high' : null,
-        'decoding' => 'async', 'class' => trim("bg-lake-100 object-cover $class")];
+        'decoding' => 'async', 'class' => trim("skeleton object-cover $class")];
     return '<img'.attrs($attrs).'>';
 }
 

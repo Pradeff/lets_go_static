@@ -5,7 +5,7 @@ $metadata = pageMeta(['title' => $d['seoTitle'], 'description' => "{$d['summary'
 $found = toursWhere(fn ($t) => in_array($d['slug'], $t['dest'], true));
 
 $links = function (string $title, array $items) { ?>
-  <div><h3><?= $title ?></h3><ul class="mt-2 divide-y divide-lake-200 border-y border-lake-200"><?php foreach ($items as $l): ?><li><a href="<?= e($l['href']) ?>" class="flex items-center justify-between gap-4 py-3 font-semibold hover:text-rhodo-600"><?= e($l['label']) ?><?= icon('arrow-right', 'size-4 shrink-0') ?></a></li><?php endforeach ?></ul></div>
+  <div><h3><?= $title ?></h3><ul class="mt-2 divide-y divide-lake-200 border-y border-lake-200"><?php foreach ($items as $l): ?><li><a href="<?= e($l['href']) ?>" class="flex items-center justify-between gap-4 py-3 font-semibold hover:text-accent"><?= e($l['label']) ?><?= icon('arrow-right', 'size-4 shrink-0') ?></a></li><?php endforeach ?></ul></div>
 <?php };
 
 echo jsonLd(['@type' => 'TouristDestination', 'name' => $d['title'], 'description' => $d['text'][0], 'url' => absolute($url), 'image' => photoUrl($d['image'])]);

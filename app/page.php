@@ -54,14 +54,14 @@ $featuredCards = ob_get_clean();
     <?php foreach ($dayTrips as $d): ?>
       <a href="<?= $d['href'] ?>" class="group grid overflow-hidden rounded-card bg-lake-50 sm:grid-cols-2">
         <?= img($d['image'], '(min-width: 1024px) 320px, 100vw', 'h-52 w-full sm:h-full sm:min-h-72', '') ?>
-        <span class="flex flex-col p-6"><span class="font-display text-2xl leading-tight font-extrabold group-hover:text-rhodo-600"><?= e($d['title']) ?></span><span class="mt-2"><?= e($d['text']) ?></span><span class="mt-auto flex items-center justify-between pt-5 font-bold"><?= e($d['note']) ?><?= icon('arrow-right') ?></span></span>
+        <span class="flex flex-col p-6"><span class="font-display text-2xl leading-tight font-extrabold group-hover:text-accent"><?= e($d['title']) ?></span><span class="mt-2"><?= e($d['text']) ?></span><span class="mt-auto flex items-center justify-between pt-5 font-bold"><?= e($d['note']) ?><?= icon('arrow-right') ?></span></span>
       </a>
     <?php endforeach ?>
   </div>
 </section>
 
 <section class="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-  <div class="relative pr-10 pb-12"><?= img('gallery-3', '(min-width: 1024px) 560px, 90vw', 'aspect-[4/3] w-full rounded-panel') ?><?= img('gallery-2', '240px', 'absolute right-0 bottom-0 aspect-square w-2/5 rounded-card border-8 border-white') ?></div>
+  <div class="relative pr-10 pb-12"><?= img('gallery-3', '(min-width: 1024px) 560px, 90vw', 'aspect-[4/3] w-full rounded-panel') ?><?= img('gallery-2', '240px', 'absolute right-0 bottom-0 aspect-square w-2/5 rounded-card border-8 border-paper') ?></div>
   <div>
     <h2>A Gangtok company, run by local people</h2>
     <p class="mt-4">Our trained, experienced guides speak good English and lead treks, tours and bird watching trips in India, Nepal and Bhutan, with care for the places we visit.</p>
@@ -82,7 +82,7 @@ $featuredCards = ob_get_clean();
 <section class="wrap section pb-10">
   <h2 class="mb-6 text-2xl sm:text-2xl">Find a trip by name</h2>
   <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-    <?php foreach ($destinations as $d): ?><div><h3><a href="/destinations/<?= e($d['slug']) ?>/" class="hover:text-rhodo-600"><?= e($d['title']) ?></a></h3><ul class="mt-2"><?php foreach ($tours as $t): if ($t['dest'][0] !== $d['slug']) continue ?><li><a href="/tours/<?= e($t['slug']) ?>/" class="inline-block py-1 text-stone hover:text-lake-950 hover:underline"><?= e($t['title']) ?></a></li><?php endforeach ?></ul></div><?php endforeach ?>
+    <?php foreach ($destinations as $d): ?><div><h3><a href="/destinations/<?= e($d['slug']) ?>/" class="hover:text-accent"><?= e($d['title']) ?></a></h3><ul class="mt-2"><?php foreach ($tours as $t): if ($t['dest'][0] !== $d['slug']) continue ?><li><a href="/tours/<?= e($t['slug']) ?>/" class="inline-block py-1 text-stone hover:text-ink hover:underline"><?= e($t['title']) ?></a></li><?php endforeach ?></ul></div><?php endforeach ?>
   </div>
-  <p class="mt-8 text-stone">Activities: <?= implode(', ', array_map(fn ($a) => '<a href="'.adventurePath($a['slug']).'" class="underline underline-offset-4 hover:text-lake-950">'.e($a['title']).'</a>', $adventures)) ?></p>
+  <p class="mt-8 text-stone">Activities: <?= implode(', ', array_map(fn ($a) => '<a href="'.adventurePath($a['slug']).'" class="underline underline-offset-4 hover:text-ink">'.e($a['title']).'</a>', $adventures)) ?></p>
 </section>

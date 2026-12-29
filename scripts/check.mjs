@@ -64,7 +64,13 @@ expect((await post({ ...good, start: "2030-02-31" }))[0] === 422, "The form acce
 expect((await post(good, "https://example.com"))[0] === 403, "The form accepted a post from another website");
 expect((await post({ ...good, website: "spam" }))[1].ok === true, "The bot trap did not work");
 expect((await get("/api/enquiry.php")).status === 405, "The form address answers GET");
+// Captcha: valid fields alone are not enough
+const cap = await (await get("/api/captcha.php")).json().catch(() => ({}));
+expect(cap.token && cap.image?.startsWith("data:image/svg+xml"), "The captcha did not load");
+expect((await post(good))[1].errors?.captcha, "The form accepted an enquiry with no captcha");
+expect((await post({ ...good, captcha: "00000", captcha_token: "forged.token" }))[1].errors?.captcha, "The form accepted a forged captcha");
+expect((await post({ ...good, message: "<a href=x>buy</a>" }))[1].errors?.message, "The form accepted HTML in the message");
 
-console.log(`${pages.size} pages, ${files.size} files, ${apache ? rules.length : 0} old addresses and 11 form cases checked.`);
+console.log(`${pages.size} pages, ${files.size} files, ${apache ? rules.length : 0} old addresses and 15 form cases checked.`);
 console.log(problems.length ? `${problems.length} problems:\n  ${problems.join("\n  ")}` : "No problems found.");
 process.exitCode = problems.length ? 1 : 0;

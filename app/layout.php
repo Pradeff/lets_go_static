@@ -37,11 +37,12 @@ $company = [
 $asset = fn ($file) => "/assets/$file?v=".filemtime(ROOT."/assets/$file");
 ?>
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-theme="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a2331">
+<script>try{const t=localStorage.theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($m['description']) ?>">
 <meta name="application-name" content="<?= e($site['name']) ?>">
@@ -72,10 +73,10 @@ $asset = fn ($file) => "/assets/$file?v=".filemtime(ROOT."/assets/$file");
 <link rel="stylesheet" href="<?= $asset('app.css') ?>">
 <script src="<?= $asset('app.js') ?>" defer></script>
 <?php /* Prerender a page when the visitor points at its link, so it opens instantly, like Next.js's <Link> prefetch */ ?>
-<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-6 focus:py-3">Skip to content</a>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-6 focus:py-3">Skip to content</a>
 <?php header_nav($menu) ?>
 <main id="main" tabindex="-1" class="outline-none"><?= $children ?></main>
 <?php footer() ?>

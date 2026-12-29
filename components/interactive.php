@@ -4,7 +4,7 @@
 /** A row that scrolls natively by touch, trackpad and keyboard; the buttons only scroll it. $items is the <li> elements. */
 function carousel(string $label, string $heading, string $items): void
 {
-    $button = 'grid size-12 place-items-center rounded-full border border-lake-200 bg-white transition-colors enabled:hover:bg-lake-950 enabled:hover:text-white disabled:cursor-default disabled:opacity-35'; ?>
+    $button = 'grid size-12 place-items-center rounded-full border border-lake-200 bg-paper transition-colors enabled:hover:bg-lake-950 enabled:hover:text-white disabled:cursor-default disabled:opacity-35'; ?>
     <section data-carousel aria-label="<?= e($label) ?>">
       <div class="wrap mb-8 flex items-end justify-between gap-6">
         <div><?= $heading ?></div>
@@ -47,7 +47,7 @@ function elevation(array $points, bool $dark = false, bool $hidden = false): voi
     $line = implode(' ', array_map(fn ($v) => "{$v['x']},{$v['y']}", $view));
     $p = $view[$peak]; ?>
     <figure data-elevation="<?= e(json_encode($view, JSON_UNESCAPED_UNICODE)) ?>"<?= $hidden ? ' hidden' : '' ?> class="<?= $dark ? 'text-[#8ec5dc]' : 'text-lake-600' ?>">
-      <div class="mb-5 flex min-h-19 flex-wrap items-end gap-x-5 gap-y-1 <?= $dark ? 'text-white' : 'text-lake-950' ?>">
+      <div class="mb-5 flex min-h-19 flex-wrap items-end gap-x-5 gap-y-1 <?= $dark ? 'text-white' : 'text-ink' ?>">
         <p data-alt class="font-display text-4xl font-extrabold tabular-nums sm:text-5xl"><?= $p['alt'] ?></p>
         <p class="leading-snug"><strong data-head><?= e($p['head']) ?></strong><br><span data-name><?= e($p['name']) ?></span></p>
       </div>
@@ -57,11 +57,11 @@ function elevation(array $points, bool $dark = false, bool $hidden = false): voi
           <polyline points="<?= $line ?>" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
         </svg>
         <span data-line aria-hidden="true" class="absolute inset-y-0 w-px bg-current opacity-60" style="left:<?= $p['x'] ?>%"></span>
-        <span data-dot aria-hidden="true" class="absolute size-4.5 -translate-1/2 rounded-full border-[3px] <?= $dark ? 'border-lake-950 bg-sun' : 'border-white bg-rhodo-600' ?>" style="left:<?= $p['x'] ?>%;top:<?= $p['y'] ?>%"></span>
+        <span data-dot aria-hidden="true" class="absolute size-4.5 -translate-1/2 rounded-full border-[3px] <?= $dark ? 'border-lake-950 bg-sun' : 'border-paper bg-rhodo-600' ?>" style="left:<?= $p['x'] ?>%;top:<?= $p['y'] ?>%"></span>
       </div>
       <label for="<?= $id ?>" class="sr-only">Move through the days of the trek</label>
       <input id="<?= $id ?>" type="range" min="0" max="<?= $last ?>" value="<?= $peak ?>" aria-valuetext="<?= e($p['text']) ?>" class="block h-8 w-full <?= $dark ? 'accent-sun' : 'accent-rhodo-600' ?>">
-      <figcaption class="flex justify-between text-[0.95rem] <?= $dark ? 'text-lake-200' : 'text-stone' ?>"><span>Day <?= $points[0]['day'] ?></span><span>Day <?= $points[$last]['day'] ?></span></figcaption>
+      <figcaption class="flex justify-between text-[0.95rem] <?= $dark ? 'text-mist-200' : 'text-stone' ?>"><span>Day <?= $points[0]['day'] ?></span><span>Day <?= $points[$last]['day'] ?></span></figcaption>
     </figure>
 <?php }
 
@@ -71,7 +71,7 @@ function trek_compare(array $treks): void
     <div data-tabs class="grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
       <div class="min-w-0">
         <h2 class="text-white">Walk the climb before you book it</h2>
-        <p class="mt-3 text-lake-200">Pick a trek and drag along the line to see how high you sleep each night.</p>
+        <p class="mt-3 text-mist-200">Pick a trek and drag along the line to see how high you sleep each night.</p>
         <ul class="no-scrollbar mt-6 flex gap-2 max-lg:-mx-1 max-lg:overflow-x-auto max-lg:p-1 lg:flex-col">
           <?php foreach ($treks as $i => $t): ?><li class="shrink-0"><button type="button" data-tab="<?= $i ?>" aria-pressed="<?= $i ? 'false' : 'true' ?>" class="flex min-h-12 w-full items-center justify-between gap-4 rounded-full px-5 text-left font-semibold text-white hover:bg-white/10 focus-visible:outline-sun aria-pressed:bg-white aria-pressed:text-lake-950"><?= e($t['title']) ?><span class="text-sm font-normal opacity-80"><?= e(daysLabel($t)) ?></span></button></li><?php endforeach ?>
         </ul>
@@ -82,26 +82,26 @@ function trek_compare(array $treks): void
     </div>
 <?php }
 
-/** Home page hero. The visitor picks a destination and the photo, headline and link follow. Nothing moves by itself.
- *  Later photos wait in <template> until asked for, so they don't slow the first load. */
+/** Home page hero. Slides cross-fade every few seconds (app.js) until the visitor picks a destination; the photo, headline and link follow.
+ *  Later photos wait in <template> until needed, so they don't slow the first load. */
 function hero(array $slides, string $children): void
 {
     $slide = $slides[0];
     $texts = array_map(fn ($s) => ['heading' => $s['heading'], 'text' => $s['text'], 'caption' => $s['caption'], 'href' => "/destinations/{$s['slug']}/", 'link' => "See {$s['trips']} {$s['title']} trips"], $slides); ?>
 <section data-hero="<?= e(json_encode($texts, JSON_UNESCAPED_UNICODE)) ?>" aria-label="Welcome" class="-mt-[3.875rem] p-1.5 sm:-mt-[4.125rem] sm:p-3">
   <div class="relative isolate flex min-h-[34rem] sm:min-h-[40rem] flex-col justify-end overflow-hidden rounded-panel bg-lake-950 text-white lg:min-h-[min(52rem,calc(100svh-6rem))]">
-    <?php foreach ($slides as $i => $s): $photo = '<div data-photo="'.$i.'" class="absolute inset-0 -z-10 transition-opacity duration-700'.($i ? ' opacity-0' : '').'">'.img($s['photo'], '100vw', 'size-full', '', $i === 0).'</div>' ?>
+    <?php foreach ($slides as $i => $s): $photo = '<div data-photo="'.$i.'" class="absolute inset-0 -z-10 transition-opacity duration-1000'.($i ? ' opacity-0' : '').'">'.img($s['photo'], '100vw', 'size-full', '', $i === 0).'</div>' ?>
       <?= $i ? "<template data-later=\"$i\">$photo</template>" : $photo ?>
     <?php endforeach ?>
     <div class="absolute inset-0 -z-10 bg-linear-to-t from-lake-950/95 via-lake-950/55 to-lake-950/0 lg:via-lake-950/40"></div><div class="absolute inset-0 -z-10 bg-linear-to-r from-lake-950/60 to-transparent to-60%"></div>
     <div class="wrap grid items-end gap-8 pt-28 pb-6 lg:grid-cols-[1fr_auto] lg:pb-10">
-      <div>
+      <div data-fade class="transition-opacity duration-300">
         <h1 data-heading class="max-w-[15ch] sm:text-6xl lg:text-7xl"><?= e($slide['heading']) ?></h1>
         <p data-text class="mt-4 max-w-xl text-lg"><?= e($slide['text']) ?></p>
         <a data-link href="<?= e($texts[0]['href']) ?>" class="btn-light mt-6"><?= e($texts[0]['link']) ?></a>
       </div>
       <div>
-        <p data-caption class="mb-3 text-[0.95rem] lg:text-right"><?= e($slide['caption']) ?></p>
+        <p data-caption data-fade class="transition-opacity duration-300 mb-3 text-[0.95rem] lg:text-right"><?= e($slide['caption']) ?></p>
         <ul aria-label="Choose a destination" class="flex gap-2 sm:gap-3">
           <?php foreach ($slides as $i => $s): ?>
             <li class="flex-1 lg:flex-none">
@@ -124,16 +124,16 @@ function trip_finder(): string
     global $destinations;
     $select = 'w-full cursor-pointer rounded-lg bg-transparent py-1 text-base font-semibold';
     ob_start(); ?>
-    <form action="/tours/" class="text-lake-950">
+    <form action="/tours/" class="text-ink">
       <fieldset class="no-scrollbar flex gap-1 overflow-x-auto pl-1 md:pl-8">
         <legend class="sr-only">Type of trip</legend>
         <?php foreach (['' => 'All trips', 'trekking' => 'Treks', 'tours' => 'Tours by road', 'culture-tours' => 'Culture tours'] as $value => $label): ?>
-          <label class="flex min-h-11 shrink-0 cursor-pointer items-center rounded-t-2xl bg-lake-950/70 px-4 font-semibold text-white has-checked:bg-white has-checked:text-lake-950 has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 has-focus-visible:outline-sun sm:px-5">
+          <label class="flex min-h-11 shrink-0 cursor-pointer items-center rounded-t-2xl bg-lake-950/70 px-4 font-semibold text-white has-checked:bg-paper has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 has-focus-visible:outline-sun sm:px-5">
             <input type="radio" name="type" value="<?= $value ?>"<?= $value === '' ? ' checked' : '' ?> class="sr-only"><?= $label ?>
           </label>
         <?php endforeach ?>
       </fieldset>
-      <div class="grid gap-2 rounded-card bg-white p-3 shadow-[0_24px_50px_-24px_rgb(10_35_49/0.5)] md:grid-cols-[1fr_1fr_auto] md:items-center md:rounded-full md:p-2.5 md:pl-8">
+      <div class="grid gap-2 rounded-card bg-paper p-3 shadow-[0_24px_50px_-24px_rgb(10_35_49/0.5)] md:grid-cols-[1fr_1fr_auto] md:items-center md:rounded-full md:p-2.5 md:pl-8">
         <label class="rounded-xl px-3 py-1 md:border-r md:border-lake-100 md:px-0 md:pr-6"><span class="block text-sm text-stone">Where do you want to go?</span>
           <select name="destination" class="<?= $select ?>"><option value="">Anywhere</option><?php foreach ($destinations as $d): ?><option value="<?= e($d['slug']) ?>"><?= e($d['title']) ?></option><?php endforeach ?></select></label>
         <label class="rounded-xl px-3 py-1 md:px-6"><span class="block text-sm text-stone">How long do you have?</span>

@@ -37,9 +37,9 @@ function tour_card(array $tour, string $class = '', bool $priority = false): voi
     <article class="group relative flex flex-col <?= $class ?>">
       <div class="relative aspect-[4/3] overflow-hidden rounded-card">
         <?= img($c['image'], '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 85vw', 'size-full transition-transform duration-500 group-hover:scale-[1.04]', '', $priority) ?>
-        <p class="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-bold"><?= icon('calendar-days', 'size-4 text-rhodo-600') ?><?= e($c['label']) ?></p>
+        <p class="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-sm font-bold"><?= icon('calendar-days', 'size-4 text-accent') ?><?= e($c['label']) ?></p>
       </div>
-      <h3 class="mt-3"><a href="/tours/<?= e($c['slug']) ?>/" class="after:absolute after:inset-0 group-hover:text-rhodo-600"><?= e($c['title']) ?></a></h3>
+      <h3 class="mt-3"><a href="/tours/<?= e($c['slug']) ?>/" class="after:absolute after:inset-0 group-hover:text-accent"><?= e($c['title']) ?></a></h3>
       <ul class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] text-stone">
         <li class="flex items-center gap-1.5"><?= icon('map-pin', 'size-4') ?><?= e($c['place']) ?></li>
         <?php if ($c['highest']): ?><li class="flex items-center gap-1.5"><?= icon('mountain-snow', 'size-4') ?>Up to <?= e($c['highest']) ?></li><?php endif ?>
@@ -64,7 +64,7 @@ function faqs(?int $limit = null): void
     <div class="divide-y divide-lake-200 border-y border-lake-200">
       <?php foreach (array_slice(data('faqs'), 0, $limit) as $f): ?>
         <details class="group">
-          <summary class="flex list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden"><?= e($f['question']) ?><?= icon('plus', 'size-5 shrink-0 text-rhodo-600 transition-transform group-open:rotate-45') ?></summary>
+          <summary class="flex list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden"><?= e($f['question']) ?><?= icon('plus', 'size-5 shrink-0 text-accent transition-transform group-open:rotate-45') ?></summary>
           <p class="max-w-[65ch] pb-5"><?= e($f['answer']) ?></p>
         </details>
       <?php endforeach ?>
@@ -77,7 +77,7 @@ function reviews(): void
       <div class="grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
         <div><h2>What travellers say</h2><p class="mt-3 text-stone">Short extracts from Tripadvisor.</p><a href="<?= e($GLOBALS['site']['tripadvisor']) ?>" target="_blank" rel="noopener" class="link mt-4 inline-block">Read the full reviews</a></div>
         <div class="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-          <?php foreach (data('reviews') as $r): ?><figure class="border-l-4 border-rhodo-600 pl-5"><blockquote class="font-display text-xl leading-snug font-bold">“<?= e($r['quote']) ?>”</blockquote><figcaption class="mt-3 text-stone"><strong class="text-lake-950"><?= e($r['name']) ?></strong><br><?= e($r['trip']) ?></figcaption></figure><?php endforeach ?>
+          <?php foreach (data('reviews') as $r): ?><figure class="border-l-4 border-rhodo-600 pl-5"><blockquote class="font-display text-xl leading-snug font-bold">“<?= e($r['quote']) ?>”</blockquote><figcaption class="mt-3 text-stone"><strong class="text-ink"><?= e($r['name']) ?></strong><br><?= e($r['trip']) ?></figcaption></figure><?php endforeach ?>
         </div>
       </div>
     </section>
@@ -88,8 +88,8 @@ function itinerary(array $days, string $step = 'Day'): void
     <ol>
       <?php foreach ($days as $i => $d): ?>
         <li class="relative grid gap-x-5 pb-8 pl-9 before:absolute before:top-3 before:bottom-[-0.75rem] before:left-[9px] before:w-0.5 before:bg-lake-100 last:pb-0 last:before:hidden sm:grid-cols-[4.5rem_1fr]">
-          <span aria-hidden="true" class="absolute top-1.5 left-0 size-5 rounded-full border-[5px] border-rhodo-600 bg-white"></span>
-          <p class="font-display font-extrabold text-rhodo-600 sm:pt-0.5"><?= e($step) ?> <?= $i + 1 ?></p>
+          <span aria-hidden="true" class="absolute top-1.5 left-0 size-5 rounded-full border-[5px] border-rhodo-600 bg-paper"></span>
+          <p class="font-display font-extrabold text-accent sm:pt-0.5"><?= e($step) ?> <?= $i + 1 ?></p>
           <div>
             <h3><?= e($d['title']) ?></h3>
             <?php if (!empty($d['text'])): ?><p class="mt-1.5 max-w-[65ch]"><?= e($d['text']) ?></p><?php endif ?>
@@ -110,5 +110,5 @@ function itinerary(array $days, string $step = 'Day'): void
 /** Bulleted list with check marks. */
 function ticks(array $items): string
 {
-    return '<ul class="mt-3 grid gap-2">'.implode('', array_map(fn ($x) => '<li class="flex gap-2.5">'.icon('check', 'mt-1 size-5 shrink-0 text-rhodo-600').e($x).'</li>', $items)).'</ul>';
+    return '<ul class="mt-3 grid gap-2">'.implode('', array_map(fn ($x) => '<li class="flex gap-2.5">'.icon('check', 'mt-1 size-5 shrink-0 text-accent').e($x).'</li>', $items)).'</ul>';
 }

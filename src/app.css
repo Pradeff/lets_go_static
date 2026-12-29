@@ -25,17 +25,34 @@
   --color-rhodo-700: #93163b;
   --color-sun: #ffc47d;
   --color-stone: #4d626e;
+  /* Themeable: page surface, body text, red text. Dark values are below */
+  --color-paper: #fff;
+  --color-ink: #0a2331;
+  --color-accent: #b51f4b;
+  /* Fixed light blues for text on the always-dark panels (lake-100/200 turn dark in dark mode) */
+  --color-mist-100: #d9e8ef;
+  --color-mist-200: #b7d1dd;
 
   --radius-card: 1rem;
   --radius-panel: 1.25rem;
 }
+
+/* Theme: <html data-theme="system|light|dark">, set before paint by the script in app/layout.php */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; --color-paper: #0b1b24; --color-ink: #e4eef2; --color-accent: #ff8fb0; --color-stone: #a7bac4;
+    --color-lake-50: #132a36; --color-lake-100: #1d3644; --color-lake-200: #2e4e5f; --color-lake-600: #8cc8e2; --color-rhodo-50: #3b1423; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"], [data-theme="dark"]) { --color-paper: #0b1b24; --color-ink: #e4eef2; --color-accent: #ff8fb0; --color-stone: #a7bac4;
+    --color-lake-50: #132a36; --color-lake-100: #1d3644; --color-lake-200: #2e4e5f; --color-lake-600: #8cc8e2; --color-rhodo-50: #3b1423; } }
+[data-theme-icon] { display: none; }
+:root:not([data-theme="light"], [data-theme="dark"]) [data-theme-icon="system"], [data-theme="light"] [data-theme-icon="light"], [data-theme="dark"] [data-theme-icon="dark"] { display: block; }
 
 /* Pages cross-fade into each other instead of flashing white, like a single-page app */
 @view-transition { navigation: auto; }
 
 @layer base {
   html { scroll-padding-top: 5rem; }
-  body { @apply bg-white font-sans text-base leading-relaxed text-lake-950 antialiased; }
+  body { @apply bg-paper font-sans text-base leading-relaxed text-ink antialiased; }
   h1, h2, h3 { @apply font-display font-extrabold tracking-tight text-balance; }
   h1 { @apply text-3xl leading-[1.1] sm:text-4xl lg:text-5xl; }
   h2 { @apply text-2xl leading-tight sm:text-3xl lg:text-[2.25rem]; }
@@ -48,21 +65,42 @@
 }
 
 @keyframes drawer { from { translate: 100% 0; } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 @utility wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
 @utility section { @apply py-10 lg:py-16; }
 @utility btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 py-2 text-[0.95rem] text-center font-semibold transition-colors; }
 @utility btn-primary { @apply btn bg-rhodo-600 text-white hover:bg-rhodo-700; }
-@utility btn-light { @apply btn bg-white text-lake-950 hover:bg-lake-100; }
-@utility btn-outline { @apply btn border border-lake-200 bg-white hover:border-lake-600 hover:bg-lake-50; }
+@utility btn-light { @apply btn bg-white text-lake-950 hover:bg-mist-100; }
+@utility btn-outline { @apply btn border border-lake-200 bg-paper hover:border-lake-600 hover:bg-lake-50; }
 @utility link { @apply font-semibold text-lake-600 underline decoration-lake-200 decoration-2 underline-offset-4 hover:decoration-lake-600; }
-@utility field { @apply min-h-11 w-full rounded-xl border border-[#8397a1] bg-white px-4 py-2 text-base text-lake-950; }
+@utility field { @apply min-h-11 w-full rounded-xl border border-[#8397a1] bg-paper px-4 py-2 text-base text-ink; }
+/* Facebook-style loading placeholder: a light band sweeps across. app.js removes it from images once they load */
+@utility skeleton { background: linear-gradient(90deg, var(--color-lake-50) 40%, var(--color-lake-100) 50%, var(--color-lake-50) 60%) 0 0 / 400% 100%; animation: shimmer 1.6s linear infinite; }
+/* iOS-style liquid glass: frosted, saturated backdrop with a light rim and inner highlight */
+@utility liquid-glass {
+  background: color-mix(in oklab, var(--color-paper) 55%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid color-mix(in oklab, white 45%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, white 60%, transparent), inset 0 -1px 0 color-mix(in oklab, white 15%, transparent), 0 8px 32px -12px rgb(10 35 49 / 0.35);
+  :root[data-theme="dark"] & { border-color: rgb(255 255 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 8px 32px -12px rgb(0 0 0 / 0.6); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) & { border-color: rgb(255 255 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 8px 32px -12px rgb(0 0 0 / 0.6); } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { background: var(--color-paper); }
+}
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Trip filters: while the new list loads, the current cards turn into placeholders of the same size */
+@layer components {
+  [aria-busy="true"] article :is(img, h3, ul, p) { @apply skeleton rounded-lg text-transparent!; }
+  [aria-busy="true"] article :is(img, svg, p *) { @apply invisible; }
+  [aria-busy="true"] article :has(> img) { @apply skeleton; }
+}
 
 /* Date picker days (built by app.js): range ends filled, days between tinted */
 @layer components {
   .day { @apply grid size-[2.375rem] place-items-center rounded-full text-[0.95rem] hover:bg-lake-50 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent; }
-  .day[aria-current="date"] { @apply font-bold text-rhodo-600; }
+  .day[aria-current="date"] { @apply font-bold text-accent; }
   .in-range { @apply bg-rhodo-50; }
   .range-start { @apply rounded-l-full; }
   .range-end { @apply rounded-r-full; }

@@ -23,6 +23,26 @@ nav?.addEventListener("click", (e) => {
 document.addEventListener("pointerdown", (e) => nav?.contains(e.target) || closeMenus());
 document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenus());
 
+// Colour theme: the header button cycles system -> light -> dark and remembers the choice
+const themes = ["system", "light", "dark"], root = document.documentElement;
+const labelTheme = () => $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", `Colour theme: ${root.dataset.theme}. Change`));
+labelTheme();
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-theme-toggle]")) return;
+  root.dataset.theme = themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length];
+  try { localStorage.theme = root.dataset.theme; } catch {}
+  labelTheme();
+});
+
+// Number fields with - and + buttons
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-step-by]");
+  if (!button) return;
+  const input = $("input", button.parentElement);
+  button.dataset.stepBy > 0 ? input.stepUp() : input.stepDown(); // stays within min and max
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+});
+
 // Back to top
 const toTop = $("[data-back-to-top]");
 const checkTop = () => {
@@ -30,10 +50,17 @@ const checkTop = () => {
   ["pointer-events-none", "translate-y-2", "opacity-0"].forEach((c) => toTop.classList.toggle(c, !show));
   toTop.tabIndex = show ? 0 : -1;
   toTop.setAttribute("aria-hidden", String(!show));
+  $("[data-nav]")?.parentElement.toggleAttribute("data-scrolled", scrollY > 80); // navbar turns to liquid glass once the page scrolls
 };
 checkTop();
 addEventListener("scroll", checkTop, { passive: true });
 toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); $("#main").focus({ preventScroll: true }); });
+
+// Images shimmer (.skeleton) until they arrive; this stops the shimmer once each one has loaded or failed
+const loaded = (img) => img.classList.remove("skeleton");
+document.addEventListener("load", (e) => e.target.tagName === "IMG" && loaded(e.target), true);
+document.addEventListener("error", (e) => e.target.tagName === "IMG" && loaded(e.target), true);
+$$("img.skeleton").forEach((img) => img.complete && loaded(img));
 
 // Carousels scroll natively; the buttons only call scrollBy
 for (const carousel of $$("[data-carousel]")) {
@@ -45,26 +72,38 @@ for (const carousel of $$("[data-carousel]")) {
   carousel.addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b) row.scrollBy({ left: b.dataset.move * row.clientWidth * 0.8, behavior: "smooth" }); });
 }
 
-// Home hero: later photos come out of their <template> on hover or focus, before they are shown
+// Home hero: slides cross-fade every 6 s, paused while pointed at or focused, stopped once the visitor picks one.
+// Later photos come out of their <template> just before they are shown.
 const hero = $("[data-hero]");
 if (hero) {
   const texts = JSON.parse(hero.dataset.hero);
-  const load = (i) => { const t = $(`template[data-later="${i}"]`, hero); t?.replaceWith(t.content.cloneNode(true)); };
+  let current = 0, held = false, timer;
+  const load = (i) => { const t = $(`template[data-later="${i}"]`, hero); t?.replaceWith(t.content.cloneNode(true)); return $(`[data-photo="${i}"] img`, hero); };
+  const show = async (i) => {
+    if (i === current) return;
+    current = i;
+    await load(i).decode().catch(() => {}); // fade to a photo that is ready, not half-loaded
+    if (current !== i) return; // a newer slide was picked meanwhile
+    $$("[data-photo]", hero).forEach((p) => p.classList.toggle("opacity-0", p.dataset.photo !== String(i)));
+    $$("[data-slide]", hero).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.slide === String(i))));
+    $$("[data-fade]", hero).forEach((el) => el.classList.add("opacity-0"));
+    setTimeout(() => {
+      const t = texts[current];
+      $("[data-heading]", hero).textContent = t.heading;
+      $("[data-text]", hero).textContent = t.text;
+      $("[data-caption]", hero).textContent = t.caption;
+      Object.assign($("[data-link]", hero), { href: t.href, textContent: t.link });
+      $$("[data-fade]", hero).forEach((el) => el.classList.remove("opacity-0"));
+    }, reducedMotion() ? 0 : 300);
+  };
   const slideOf = (e) => e.target.closest?.("[data-slide]")?.dataset.slide;
   hero.addEventListener("pointerover", (e) => slideOf(e) && load(slideOf(e)));
-  hero.addEventListener("focusin", (e) => slideOf(e) && load(slideOf(e)));
-  hero.addEventListener("click", (e) => {
-    const i = slideOf(e);
-    if (i === undefined) return;
-    load(i);
-    $$("[data-photo]", hero).forEach((p) => p.classList.toggle("opacity-0", p.dataset.photo !== i));
-    $$("[data-slide]", hero).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.slide === i)));
-    const t = texts[i];
-    $("[data-heading]", hero).textContent = t.heading;
-    $("[data-text]", hero).textContent = t.text;
-    $("[data-caption]", hero).textContent = t.caption;
-    Object.assign($("[data-link]", hero), { href: t.href, textContent: t.link });
-  });
+  hero.addEventListener("click", (e) => { const i = slideOf(e); if (i !== undefined) { clearInterval(timer); show(+i); } });
+  hero.addEventListener("pointerenter", () => (held = true));
+  hero.addEventListener("pointerleave", () => (held = false));
+  hero.addEventListener("focusin", (e) => { held = true; slideOf(e) && load(slideOf(e)); });
+  hero.addEventListener("focusout", () => (held = false));
+  if (!reducedMotion()) timer = setInterval(() => held || document.hidden || show((current + 1) % texts.length), 6000);
 }
 
 // Tabs (the trek comparison on the home page)
@@ -116,13 +155,15 @@ document.addEventListener("click", async (e) => {
 // All trips: filters and sorting fetch the filtered page and swap the list in place, so the page does not jump
 const explorer = $("[data-explorer]");
 async function explore(url) {
-  const focused = document.activeElement?.dataset.key;
+  const focused = document.activeElement?.dataset.key, results = $("[data-swap=results]", explorer);
+  results.setAttribute("aria-busy", "true");
   try {
     const page = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
     for (const part of $$("[data-swap]", page)) $(`[data-swap="${part.dataset.swap}"]`, explorer).innerHTML = part.innerHTML;
     history.replaceState(null, "", url);
     if (focused) ($(`[data-key="${focused}"]`, explorer) ?? $("[data-swap=filters] a", explorer))?.focus();
   } catch { location.href = url; }
+  results.removeAttribute("aria-busy");
 }
 explorer?.addEventListener("click", (e) => {
   const link = e.target.closest("a[data-key]");
@@ -135,21 +176,91 @@ explorer?.addEventListener("change", (e) => {
   if (e.target.matches("[data-autosubmit]")) explore(`${form.action}?${new URLSearchParams(new FormData(form))}`);
 });
 
-// Enquiry form: sends in the background and shows the server's errors next to each field
+// Enquiry form: checks each field as the visitor types (same rules as api/enquiry.php), loads a one-use captcha,
+// and sends only when everything passes. The server checks it all again.
+const enquiryRules = {
+  name: (v) => v.length < 2 || v.length > 80 ? "Enter your name." : /[<>@/\\]|https?:|www\.|\d{3}/i.test(v) ? "Enter your name only, without links or numbers." : "",
+  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email address like name@example.com.",
+  phone: (v) => /^\+?[\d\s().-]{7,20}$/.test(v) && v.replace(/\D/g, "").length >= 7 ? "" : "Enter a phone number with at least 7 digits.",
+  people: (v) => v === "" || (/^\d+$/.test(v) && +v >= 1 && +v <= 100) ? "" : "Enter a number of people from 1 to 100.",
+  message: (v) => v.length > 3000 ? "Shorten your message to 3,000 characters." : /<\s*\/?\s*[a-z][^>]*>|\[\/?url|\[\/?link/i.test(v) || (v.match(/https?:\/\/|www\./gi) || []).length > 2 ? "Remove the links or HTML from your message. Up to two links are fine." : "",
+  captcha: (v) => /^\d{5}$/.test(v) ? "" : "Type the 5 digits shown in the picture.",
+};
 for (const box of $$("[data-enquiry]")) {
-  const form = $("form", box), summary = $("[data-summary]", form), submit = $("[type=submit]", form);
+  const form = $("form", box), summary = $("[data-summary]", form), submit = $("[type=submit]", form), img = $("[data-captcha-img]", form);
+  const touched = new Set();
+  form.noValidate = true; // our messages replace the browser's bubbles
+
+  const showError = (name, message) => {
+    const dates = name === "start" || name === "end", key = dates ? "dates" : name;
+    const field = dates ? $("[data-dates] [data-open]", form) : form.elements[name];
+    if (!field) return;
+    field.dataset.describedby ??= field.getAttribute("aria-describedby") ?? "";
+    let p = $(`#e-${key}`, form);
+    if (!message) {
+      p?.remove();
+      field.removeAttribute("aria-invalid");
+      field.dataset.describedby ? field.setAttribute("aria-describedby", field.dataset.describedby) : field.removeAttribute("aria-describedby");
+      return;
+    }
+    if (!p) {
+      p = Object.assign(document.createElement("p"), { id: `e-${key}`, className: "mt-1 text-accent" });
+      p.dataset.error = "";
+      (dates ? field.parentElement : field.closest("[data-stepper]") ?? (name === "captcha" ? field.parentElement : field)).after(p);
+    }
+    p.textContent = message;
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", `${p.id} ${field.dataset.describedby}`.trim());
+  };
+  const check = (name) => { const el = form.elements[name]; const message = enquiryRules[name](el.value.trim()); showError(name, message); return !message; };
+  form.addEventListener("focusout", (e) => { const n = e.target.name; if (n in enquiryRules && (e.target.value || touched.has(n))) { touched.add(n); check(n); } });
+  form.addEventListener("input", (e) => { const n = e.target.name; if (touched.has(n)) check(n); });
+
+  const loadCaptcha = async () => {
+    form.elements.captcha.value = "";
+    form.elements.captcha_token.value = "";
+    touched.delete("captcha");
+    showError("captcha", "");
+    img.classList.add("skeleton");
+    try {
+      const c = await (await fetch("/api/captcha.php", { cache: "no-store" })).json();
+      img.src = c.image;
+      form.elements.captcha_token.value = c.token;
+    } catch {
+      img.classList.remove("skeleton");
+      showError("captcha", "The security code could not load. Show a new code, or message us on WhatsApp.");
+    }
+  };
+  $("[data-captcha-new]", form).addEventListener("click", () => { loadCaptcha(); form.elements.captcha.focus(); });
+  // Not while the page is prerendered in the background: the code would be old by the time the visitor sees it
+  document.prerendering ? document.addEventListener("prerenderingchange", loadCaptcha, { once: true }) : loadCaptcha();
+  addEventListener("pageshow", (e) => e.persisted && loadCaptcha()); // back from another page: the old code may be used
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    $$("[data-error]", form).forEach((p) => p.remove());
-    $$("[aria-invalid]", form).forEach((el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
     summary.hidden = true;
+    showError("start", ""); // dates are checked by the server only
+    const invalid = Object.keys(enquiryRules).filter((n) => { touched.add(n); return !check(n); });
+    if (invalid.length) {
+      summary.textContent = "Check the fields marked below and send again.";
+      summary.hidden = false;
+      return form.elements[invalid[0]].focus();
+    }
     submit.disabled = true;
     $("svg", submit).classList.remove("hidden");
     $("span", submit).textContent = "Sending…";
     let errors;
     try {
-      const result = await (await fetch(form.action, { method: "POST", body: new FormData(form) })).json();
-      if (result.ok) return box.replaceChildren($("template[data-sent]", box).content.cloneNode(true));
+      const data = new FormData(form);
+      const result = await (await fetch(form.action, { method: "POST", body: data })).json();
+      if (result.ok) {
+        const labels = { trip: "Trip", name: "Name", email: "Email", phone: "Phone", start: "Start date", end: "Departure date", people: "People", message: "Requirements" };
+        const text = ["Hello, I just sent an enquiry on your website.", ...Object.entries(labels).filter(([k]) => data.get(k)?.trim()).map(([k, l]) => `${l}: ${data.get(k).trim()}`)].join("\n");
+        box.replaceChildren($("template[data-sent]", box).content.cloneNode(true));
+        const wa = $("[data-wa]", box), url = new URL(wa.href);
+        wa.href = `${url.origin}${url.pathname}?text=${encodeURIComponent(text)}`;
+        return;
+      }
       errors = { form: "Check the fields marked below and send again.", ...result.errors };
     } catch {
       errors = { form: "Your enquiry could not be sent. Please use WhatsApp or email below. Your details are still in the form." };
@@ -157,17 +268,9 @@ for (const box of $$("[data-enquiry]")) {
     submit.disabled = false;
     $("svg", submit).classList.add("hidden");
     $("span", submit).textContent = "Send enquiry";
-    for (const [name, message] of Object.entries(errors)) {
-      if (name === "form") continue;
-      const dates = name === "start" || name === "end";
-      const field = dates ? $("[data-dates] [data-open]", form) : form.elements[name];
-      if (!field || $(`#e-${dates ? "dates" : name}`, form)) continue;
-      const p = Object.assign(document.createElement("p"), { id: `e-${dates ? "dates" : name}`, className: "mt-1 text-rhodo-700", textContent: message });
-      p.dataset.error = "";
-      (dates ? field.parentElement : field).after(p);
-      field.setAttribute("aria-invalid", "true");
-      field.setAttribute("aria-describedby", p.id);
-    }
+    // The server used up the code if it checked it, or something went wrong: show a fresh one
+    if (errors.captcha || Object.keys(errors).length === 1) { const m = errors.captcha; await loadCaptcha(); if (m) showError("captcha", m); }
+    for (const [name, message] of Object.entries(errors)) if (name !== "form") showError(name, message);
     summary.textContent = errors.form;
     summary.hidden = false;
     summary.focus();

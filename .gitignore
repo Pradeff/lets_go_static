@@ -5,6 +5,7 @@ node_modules/
 
 # Secrets and logs
 .env*
+lib/.captcha-secret
 *.log
 
 # Editors and operating systems

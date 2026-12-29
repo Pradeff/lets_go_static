@@ -20,7 +20,7 @@ function footer(): void
         ['title' => 'Information', 'items' => [['label' => 'About us', 'href' => '/about-us/'], ['label' => 'Activities', 'href' => '/activities/'], ['label' => 'Photo gallery', 'href' => '/gallery/'], ['label' => 'Questions and answers', 'href' => '/faq/'], ['label' => 'How to pay', 'href' => '/how-to-pay/'], ['label' => 'Booking terms', 'href' => '/booking-terms/'], ['label' => 'Privacy', 'href' => '/privacy-policy/']]],
     ]; ?>
 <footer class="p-1.5 sm:p-3">
-  <div class="overflow-hidden rounded-panel bg-lake-950 text-lake-100">
+  <div class="overflow-hidden rounded-panel bg-lake-950 text-mist-100">
     <div class="relative isolate">
       <?= img('dzongri-view', '100vw', 'absolute inset-0 -z-10 size-full', '') ?>
       <div class="absolute inset-0 -z-10 bg-linear-to-b from-lake-950/55 to-lake-950"></div>
