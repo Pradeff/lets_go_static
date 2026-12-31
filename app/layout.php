@@ -72,8 +72,6 @@ $asset = fn ($file) => "/assets/$file?v=".filemtime(ROOT."/assets/$file");
 <link rel="preload" href="/assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= $asset('app.css') ?>">
 <script src="<?= $asset('app.js') ?>" defer></script>
-<?php /* Prerender a page when the visitor points at its link, so it opens instantly, like Next.js's <Link> prefetch */ ?>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-6 focus:py-3">Skip to content</a>

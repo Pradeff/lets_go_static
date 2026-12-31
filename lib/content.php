@@ -56,6 +56,8 @@ assert(inr(125000) === '1,25,000' && inr(3500) === '3,500' && inr(950) === '950'
 function metres(int $n): string { return inr($n).' m'; }
 function rupees(int $n): string { return '₹'.inr($n); }
 function tel(array $phone): string { return 'tel:'.$phone['tel']; }
+/** The office sees in the subject that the email came from the website. */
+function mailto(string $email): string { return "mailto:$email?subject=".rawurlencode('Enquiry from the website ('.parse_url($GLOBALS['site']['url'], PHP_URL_HOST).')'); }
 function adventurePath(string $slug): string { return "/activities/$slug/"; }
 function destinationTitle(string $slug): string { return find($GLOBALS['destinations'], $slug)['title']; }
 function daysLabel(array $tour): string { return $tour['daysLabel'] ?? ($tour['days'] === 1 ? '1 day' : "{$tour['days']} days"); }
@@ -63,7 +65,8 @@ function plural(int $n, string $one, string $many): string { return $n === 1 ? $
 
 function whatsappLink(?string $about = null): string
 {
-    $text = $about ? "Hello, I would like to know more about: $about" : 'Hello, I would like to plan a trip with you.';
+    $text = ($about ? "Hello, I would like to know more about: $about" : 'Hello, I would like to plan a trip with you.')
+        ."\n\n(Sent from the website ".parse_url($GLOBALS['site']['url'], PHP_URL_HOST).')';
     return "https://wa.me/{$GLOBALS['site']['whatsapp']['number']}?text=".rawurlencode($text);
 }
 

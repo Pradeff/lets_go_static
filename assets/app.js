@@ -11,16 +11,15 @@ document.addEventListener("click", (e) => {
 });
 
 // Header dropdowns: one open at a time; Escape or a click elsewhere closes them
-const nav = $("[data-nav]");
-const closeMenus = () => $$("[data-menu][aria-expanded=true]", nav).forEach((b) => { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; });
-nav?.addEventListener("click", (e) => {
-  const button = e.target.closest("[data-menu]");
+const closeMenus = () => $$("[data-nav] [data-menu][aria-expanded=true]").forEach((b) => { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; });
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-nav] [data-menu]");
   if (!button) return;
   const open = button.getAttribute("aria-expanded") !== "true";
   closeMenus();
   if (open) { button.setAttribute("aria-expanded", "true"); button.nextElementSibling.hidden = false; }
 });
-document.addEventListener("pointerdown", (e) => nav?.contains(e.target) || closeMenus());
+document.addEventListener("pointerdown", (e) => e.target.closest("[data-nav]") || closeMenus());
 document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenus());
 
 // Colour theme: the header button cycles system -> light -> dark and remembers the choice
@@ -44,23 +43,63 @@ document.addEventListener("click", (e) => {
 });
 
 // Back to top
-const toTop = $("[data-back-to-top]");
 const checkTop = () => {
-  const show = scrollY > 600;
+  const show = scrollY > 600, toTop = $("[data-back-to-top]");
   ["pointer-events-none", "translate-y-2", "opacity-0"].forEach((c) => toTop.classList.toggle(c, !show));
   toTop.tabIndex = show ? 0 : -1;
   toTop.setAttribute("aria-hidden", String(!show));
   $("[data-nav]")?.parentElement.toggleAttribute("data-scrolled", scrollY > 80); // navbar turns to liquid glass once the page scrolls
 };
-checkTop();
 addEventListener("scroll", checkTop, { passive: true });
-toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); $("#main").focus({ preventScroll: true }); });
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-back-to-top]")) return;
+  scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+  $("#main").focus({ preventScroll: true });
+});
 
-// Images shimmer (.skeleton) until they arrive; this stops the shimmer once each one has loaded or failed
 const loaded = (img) => img.classList.remove("skeleton");
 document.addEventListener("load", (e) => e.target.tagName === "IMG" && loaded(e.target), true);
 document.addEventListener("error", (e) => e.target.tagName === "IMG" && loaded(e.target), true);
+
+// Photo galleries open in Fancybox, which is loaded on the first click
+let fancybox;
+const loadFancybox = () => (fancybox ??= new Promise((resolve, reject) => {
+  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/vendor/fancybox.css" }));
+  document.head.append(Object.assign(document.createElement("script"), { src: "/assets/vendor/fancybox.umd.js", onload: () => resolve(window.Fancybox), onerror: reject }));
+}));
+document.addEventListener("click", async (e) => {
+  const link = e.target.closest("[data-gallery] a");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return; // let the visitor open the photo in a new tab
+  e.preventDefault();
+  const links = $$("a", link.closest("[data-gallery]"));
+  try {
+    (await loadFancybox()).show(links.map((a) => ({ src: a.href, caption: a.dataset.caption, type: "image" })), { startIndex: links.indexOf(link) });
+  } catch { location.href = link.href; }
+});
+
+
+// Everything below binds to elements inside the page, so it runs again each time the router swaps in a new page
+function init() {
+checkTop();
+
+// Images shimmer (.skeleton) until they arrive; this stops the shimmer once each one has loaded or failed
 $$("img.skeleton").forEach((img) => img.complete && loaded(img));
+
+// "On this page": the pill of the section in the middle of the screen gets aria-current, and scrolls into the row
+const toc = $("[data-toc]");
+if (toc) {
+  const row = $("ul", toc), links = $$("a", toc);
+  const spy = new IntersectionObserver((entries) => {
+    if (!toc.isConnected) return spy.disconnect(); // the router swapped in another page
+    for (const en of entries.filter((en) => en.isIntersecting)) for (const a of links) {
+      if (a.hash !== `#${en.target.id}`) { a.removeAttribute("aria-current"); continue; }
+      a.setAttribute("aria-current", "true"); // Tailwind's aria-current: matches only ="true"
+      // the row's own scroll, not scrollIntoView, which would also move the page
+      row.scrollTo({ left: a.parentElement.offsetLeft - 16, behavior: reducedMotion() ? "auto" : "smooth" });
+    }
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  links.forEach((a) => { const s = document.getElementById(a.hash.slice(1)); if (s) spy.observe(s); });
+}
 
 // Carousels scroll natively; the buttons only call scrollBy
 for (const carousel of $$("[data-carousel]")) {
@@ -103,7 +142,7 @@ if (hero) {
   hero.addEventListener("pointerleave", () => (held = false));
   hero.addEventListener("focusin", (e) => { held = true; slideOf(e) && load(slideOf(e)); });
   hero.addEventListener("focusout", () => (held = false));
-  if (!reducedMotion()) timer = setInterval(() => held || document.hidden || show((current + 1) % texts.length), 6000);
+  if (!reducedMotion()) timer = setInterval(() => !hero.isConnected ? clearInterval(timer) : held || document.hidden || show((current + 1) % texts.length), 6000);
 }
 
 // Tabs (the trek comparison on the home page)
@@ -136,22 +175,6 @@ for (const chart of $$("[data-elevation]")) {
   track.addEventListener("pointerdown", pick);
 }
 
-// Photo galleries open in Fancybox, which is loaded on the first click
-let fancybox;
-const loadFancybox = () => (fancybox ??= new Promise((resolve, reject) => {
-  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/vendor/fancybox.css" }));
-  document.head.append(Object.assign(document.createElement("script"), { src: "/assets/vendor/fancybox.umd.js", onload: () => resolve(window.Fancybox), onerror: reject }));
-}));
-document.addEventListener("click", async (e) => {
-  const link = e.target.closest("[data-gallery] a");
-  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return; // let the visitor open the photo in a new tab
-  e.preventDefault();
-  const links = $$("a", link.closest("[data-gallery]"));
-  try {
-    (await loadFancybox()).show(links.map((a) => ({ src: a.href, caption: a.dataset.caption, type: "image" })), { startIndex: links.indexOf(link) });
-  } catch { location.href = link.href; }
-});
-
 // All trips: filters and sorting fetch the filtered page and swap the list in place, so the page does not jump
 const explorer = $("[data-explorer]");
 async function explore(url) {
@@ -160,7 +183,8 @@ async function explore(url) {
   try {
     const page = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
     for (const part of $$("[data-swap]", page)) $(`[data-swap="${part.dataset.swap}"]`, explorer).innerHTML = part.innerHTML;
-    history.replaceState(null, "", url);
+    history.replaceState(history.state, "", url);
+    shown = location.pathname + location.search;
     if (focused) ($(`[data-key="${focused}"]`, explorer) ?? $("[data-swap=filters] a", explorer))?.focus();
   } catch { location.href = url; }
   results.removeAttribute("aria-busy");
@@ -234,7 +258,7 @@ for (const box of $$("[data-enquiry]")) {
   $("[data-captcha-new]", form).addEventListener("click", () => { loadCaptcha(); form.elements.captcha.focus(); });
   // Not while the page is prerendered in the background: the code would be old by the time the visitor sees it
   document.prerendering ? document.addEventListener("prerenderingchange", loadCaptcha, { once: true }) : loadCaptcha();
-  addEventListener("pageshow", (e) => e.persisted && loadCaptcha()); // back from another page: the old code may be used
+  addEventListener("pageshow", (e) => e.persisted && form.isConnected && loadCaptcha()); // back from another page: the old code may be used
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -291,7 +315,8 @@ for (const box of $$("[data-dates]")) {
     endInput.value = iso(to);
     const value = from ? `${nice(from)} – ${to ? nice(to) : "choose a departure date"}` : "";
     const shown = $("#v-dates", box);
-    shown.textContent = value || "Choose your start and departure dates";
+    shown.textContent = value || "Choose your dates";
+    shown.title = value;
     shown.classList.toggle("text-stone", !value);
     $("button[data-clear]", box).hidden = !from;
     const nights = from && to ? Math.round((to - from) / 864e5) : 0;
@@ -376,3 +401,65 @@ for (const box of $$("[data-dates]")) {
   });
   $$("[data-clear]", box).forEach((b) => b.addEventListener("click", () => { from = to = null; update(); }));
 }
+}
+init();
+
+// Client-side navigation, like Next.js <Link>: pointing at an internal link prefetches its page, and a click swaps the
+// new <body> in place, so the browser never shows its loading spinner. Anything unexpected falls back to a normal page load.
+const pages = new Map(); // url -> { at, page: Promise<{ url, html }> }
+const routable = (a) => a instanceof HTMLAnchorElement && (!a.target || a.target === "_self") && !a.hasAttribute("download")
+  && a.origin === location.origin && !/^\/api\/|\.\w+$/.test(a.pathname); // pages only, not photos, feeds or the API
+const getPage = (href) => {
+  const url = href.split("#")[0], hit = pages.get(url);
+  if (hit && Date.now() - hit.at < 5 * 60e3) return hit.page; // shortcut: 5-minute cache, enough for a static site
+  const page = fetch(url).then(async (r) => {
+    if (!r.headers.get("content-type")?.includes("text/html")) throw new Error("not a page");
+    return { url: r.url, html: await r.text() }; // r.url: after the server's trailing-slash redirect
+  });
+  page.catch(() => pages.delete(url));
+  pages.set(url, { at: Date.now(), page });
+  return page;
+};
+const prefetch = (e) => { const a = e.target.closest?.("a[href]"); if (routable(a)) getPage(a.href).catch(() => {}); };
+for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, prefetch, { passive: true });
+
+let shown = location.pathname + location.search, ticket = 0, saveTimer;
+history.scrollRestoration = "manual";
+if (history.state?.scroll && !location.hash) scrollTo(0, history.state.scroll); // a reload of a page reached by the router
+addEventListener("scroll", () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => history.replaceState({ ...history.state, scroll: scrollY }, ""), 200); }, { passive: true });
+
+async function go(href, { push = true, scroll = 0 } = {}) {
+  const mine = ++ticket;
+  let page;
+  try { page = await getPage(href); } catch { return location.assign(href); }
+  if (mine !== ticket) return; // a newer click won
+  const doc = new DOMParser().parseFromString(page.html, "text/html"), hash = new URL(href).hash;
+  const swap = () => {
+    clearTimeout(saveTimer);
+    if (push) { history.replaceState({ ...history.state, scroll: scrollY }, ""); history.pushState({ scroll: 0 }, "", page.url + hash); }
+    shown = location.pathname + location.search;
+    document.title = doc.title;
+    const head = "meta[name=description], meta[name=robots], meta[property], meta[name^='twitter:'], link[rel=canonical]";
+    $$(head, document.head).forEach((el) => el.remove());
+    document.head.append(...$$(head, doc.head));
+    document.body.replaceWith(doc.body);
+    init();
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    target ? target.scrollIntoView() : scrollTo(0, scroll);
+    if (push) $("#main").focus({ preventScroll: true }); // screen readers start at the new content
+  };
+  document.startViewTransition ? document.startViewTransition(swap) : swap();
+}
+
+// Registered last, so the gallery, trip filters and other handlers above can claim a click first with preventDefault
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !routable(a)) return;
+  if (a.pathname === location.pathname && a.search === location.search && a.hash) return; // a jump within this page
+  e.preventDefault();
+  go(a.href, { push: a.href !== location.href });
+});
+addEventListener("popstate", (e) => {
+  if (location.pathname + location.search === shown) return; // only the #hash changed (or Fancybox closed)
+  go(location.href, { push: false, scroll: e.state?.scroll ?? 0 });
+});

@@ -5,7 +5,7 @@
 declare(strict_types=1);
 require __DIR__.'/../lib/captcha.php';
 
-const MAIL_TO = 'info@letsgohimalaya.com';
+const MAIL_TO = 'whenicu8@gmail.com';
 const MAIL_FROM = 'info@letsgohimalaya.com'; // must be a mailbox on the hosting domain, or mail lands in spam
 
 header('Content-Type: application/json; charset=utf-8');
@@ -130,8 +130,15 @@ $body = '';
 foreach ($labels as $field => $label) {
     $body .= "$label: ".($v[$field] !== '' ? $v[$field] : 'not given')."\n";
 }
+// Referer is same-site here (Origin was checked above); keep only the path, one line
+$page = preg_replace('/[\x00-\x1F\x7F]+/', '', (string) parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH));
+$body .= "\n---\nSent from the website enquiry form ($host".($page ?: '/').")\n";
 // shortcut: PHP mail(), which some hosts block or send to spam. Move to SMTP (PHPMailer) if enquiries go missing.
-$sent = @mail(MAIL_TO, mb_encode_mimeheader('Website enquiry: '.($v['trip'] ?: 'general').' from '.$v['name'], 'UTF-8'), $body, ['From' => MAIL_FROM, 'Reply-To' => $v['email'], 'Content-Type' => 'text/plain; charset=UTF-8']);
+$sent = @mail(MAIL_TO, mb_encode_mimeheader('Website enquiry: '.($v['trip'] ?: 'general').' from '.$v['name'], 'UTF-8'), $body, ['From' => MAIL_FROM, 'Reply-To' => $v['email'], 'Content-Type' => 'text/plain; charset=UTF-8'], '-f'.MAIL_FROM); // -f: envelope sender on our domain, so Gmail's SPF check passes
+if (!$sent && PHP_SAPI === 'cli-server') {
+    $sent = true; // `php -S` on your own computer has no mail server: print the email in its terminal instead
+    error_log("Enquiry email (not sent, local server):\n$body");
+}
 if (!$sent) {
     error_log('Enquiry email could not be sent');
     reply(500, ['form' => 'Your enquiry could not be sent. Please use WhatsApp or email below. Your details are still in the form.']);

@@ -8,7 +8,7 @@ function contact_list(): void
       <li class="<?= $row ?>"><?= icon('map-pin') ?><a href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode("{$site['company']}, {$site['address']}")) ?>" target="_blank" rel="noopener"><?= e($site['address']) ?></a></li>
       <?php foreach ($site['phones'] as $p): ?><li class="<?= $row ?>"><?= icon('phone') ?><span><a href="<?= e(tel($p)) ?>"><?= e($p['show']) ?></a> <?= e($p['label']) ?></span></li><?php endforeach ?>
       <li class="<?= $row ?>"><?= brand('whatsapp') ?><span><a href="<?= e(whatsappLink()) ?>" target="_blank" rel="noopener"><?= e($site['whatsapp']['show']) ?></a> WhatsApp</span></li>
-      <li class="<?= $row ?>"><?= icon('mail') ?><span><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a><br><a href="mailto:<?= e($site['emailAlt']) ?>"><?= e($site['emailAlt']) ?></a></span></li>
+      <li class="<?= $row ?>"><?= icon('mail') ?><span><a href="<?= e(mailto($site['email'])) ?>"><?= e($site['email']) ?></a><br><a href="<?= e(mailto($site['emailAlt'])) ?>"><?= e($site['emailAlt']) ?></a></span></li>
     </ul>
 <?php }
 
